@@ -39,8 +39,8 @@ export function StarDust({ count = 60 }: { count?: number }) {
             top: `${p.top}%`,
             left: `${p.left}%`,
             opacity: p.opacity,
-            background: `oklch(0.95 0.15 ${p.hue})`,
-            boxShadow: `0 0 ${p.size * 4}px oklch(0.85 0.2 ${p.hue} / 0.9)`,
+            background: `radial-gradient(circle, oklch(0.98 0.08 ${p.hue}) 0%, oklch(0.85 0.22 ${p.hue}) 60%, transparent 100%)`,
+            boxShadow: `0 0 ${p.size * 3}px oklch(0.85 0.22 ${p.hue} / 0.95), 0 0 ${p.size * 6}px oklch(0.75 0.25 ${p.hue} / 0.6)`,
             animation: `dust-drift ${p.duration}s ease-in-out ${p.delay}s infinite, twinkle ${p.duration / 4}s ease-in-out ${p.delay}s infinite`,
             // @ts-expect-error css var
             "--drift-x": `${p.drift}px`,
