@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Shield, Zap, Code2, Layers, ArrowRight, ExternalLink } from "lucide-react";
+import { StarDust } from "@/components/StarDust";
 import moonLogo from "@/assets/moon-logo.png";
 import cosmosBg from "@/assets/cosmos-bg.jpg";
 import cosmosVideo from "@/assets/cosmos.mp4?url";
