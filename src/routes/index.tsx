@@ -76,17 +76,26 @@ function Index() {
               className="relative h-44 w-44 animate-float drop-shadow-[0_0_60px_oklch(0.72_0.22_295_/_0.95)]"
             />
           </div>
-          <h1 className="mt-8 font-display text-7xl md:text-8xl font-semibold text-glow tracking-wider">
+          <h1
+            className="mt-8 font-display text-7xl md:text-8xl font-semibold text-glow tracking-wider animate-fade-up"
+            style={{ animationDelay: "0.2s" }}
+          >
             Noctilua
           </h1>
-          <p className="mt-4 text-lg text-muted-foreground max-w-xl mx-auto">
+          <p
+            className="mt-4 text-lg text-muted-foreground max-w-xl mx-auto animate-fade-up"
+            style={{ animationDelay: "0.4s" }}
+          >
             O executor mais elegante para Roblox. Segurança, performance e personalização em um só lugar.
           </p>
 
-          <div className="mt-10 flex flex-col items-center gap-4">
+          <div
+            className="mt-10 flex flex-col items-center gap-4 animate-fade-up"
+            style={{ animationDelay: "0.6s" }}
+          >
             <button
               disabled
-              className="group inline-flex items-center gap-3 rounded-full bg-foreground/95 px-10 py-4 text-background font-semibold text-base shadow-card cursor-not-allowed opacity-90 hover:opacity-100 transition"
+              className="group relative inline-flex items-center gap-3 rounded-full bg-foreground/95 px-10 py-4 text-background font-semibold text-base shadow-card cursor-not-allowed overflow-hidden hover:scale-105 transition-transform duration-300"
             >
               INDISPONÍVEL
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -116,12 +125,13 @@ function Index() {
         {/* Features */}
         <section className="container mx-auto px-6 py-20">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
-            {features.map((f) => (
+            {features.map((f, i) => (
               <div
                 key={f.title}
-                className="glass group rounded-2xl p-6 transition-all hover:-translate-y-2 hover:bg-primary/10"
+                className="glass group rounded-2xl p-6 transition-all duration-500 hover:-translate-y-2 hover:bg-primary/10 hover:border-primary/40 animate-fade-up"
+                style={{ animationDelay: `${0.8 + i * 0.15}s` }}
               >
-                <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-accent shadow-[0_0_30px_oklch(0.72_0.22_295_/_0.5)] group-hover:animate-pulse-glow">
+                <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-accent shadow-[0_0_30px_oklch(0.72_0.22_295_/_0.5)] transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6">
                   <f.icon className="h-6 w-6 text-foreground" />
                 </div>
                 <h3 className="font-display text-lg font-semibold tracking-wider uppercase">{f.title}</h3>
