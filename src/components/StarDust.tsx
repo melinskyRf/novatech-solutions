@@ -16,14 +16,14 @@ export function StarDust({ count = 60 }: { count?: number }) {
   const particles = useMemo<Particle[]>(() => {
     return Array.from({ length: count }).map((_, i) => ({
       id: i,
-      size: Math.random() * 3 + 0.5,
+      size: Math.random() * 4 + 2,
       top: Math.random() * 100,
       left: Math.random() * 100,
-      duration: Math.random() * 20 + 15,
-      delay: Math.random() * 10,
-      drift: (Math.random() - 0.5) * 200,
-      opacity: Math.random() * 0.7 + 0.3,
-      hue: Math.random() > 0.6 ? 295 : Math.random() > 0.5 ? 320 : 250,
+      duration: Math.random() * 25 + 18,
+      delay: Math.random() * 12,
+      drift: (Math.random() - 0.5) * 240,
+      opacity: Math.random() * 0.5 + 0.5,
+      hue: Math.random() > 0.55 ? 295 : Math.random() > 0.5 ? 320 : 250,
     }));
   }, [count]);
 
