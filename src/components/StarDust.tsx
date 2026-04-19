@@ -16,14 +16,14 @@ export function StarDust({ count = 60 }: { count?: number }) {
   const particles = useMemo<Particle[]>(() => {
     return Array.from({ length: count }).map((_, i) => ({
       id: i,
-      size: Math.random() * 3 + 0.5,
+      size: Math.random() * 4 + 2,
       top: Math.random() * 100,
       left: Math.random() * 100,
-      duration: Math.random() * 20 + 15,
-      delay: Math.random() * 10,
-      drift: (Math.random() - 0.5) * 200,
-      opacity: Math.random() * 0.7 + 0.3,
-      hue: Math.random() > 0.6 ? 295 : Math.random() > 0.5 ? 320 : 250,
+      duration: Math.random() * 25 + 18,
+      delay: Math.random() * 12,
+      drift: (Math.random() - 0.5) * 240,
+      opacity: Math.random() * 0.5 + 0.5,
+      hue: Math.random() > 0.55 ? 295 : Math.random() > 0.5 ? 320 : 250,
     }));
   }, [count]);
 
@@ -39,8 +39,8 @@ export function StarDust({ count = 60 }: { count?: number }) {
             top: `${p.top}%`,
             left: `${p.left}%`,
             opacity: p.opacity,
-            background: `oklch(0.95 0.15 ${p.hue})`,
-            boxShadow: `0 0 ${p.size * 4}px oklch(0.85 0.2 ${p.hue} / 0.9)`,
+            background: `radial-gradient(circle, oklch(0.98 0.08 ${p.hue}) 0%, oklch(0.85 0.22 ${p.hue}) 60%, transparent 100%)`,
+            boxShadow: `0 0 ${p.size * 3}px oklch(0.85 0.22 ${p.hue} / 0.95), 0 0 ${p.size * 6}px oklch(0.75 0.25 ${p.hue} / 0.6)`,
             animation: `dust-drift ${p.duration}s ease-in-out ${p.delay}s infinite, twinkle ${p.duration / 4}s ease-in-out ${p.delay}s infinite`,
             // @ts-expect-error css var
             "--drift-x": `${p.drift}px`,
