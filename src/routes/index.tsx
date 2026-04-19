@@ -36,6 +36,9 @@ function Index() {
       {/* Floating stardust particles */}
       <StarDust count={70} />
 
+      {/* Star cursor with trail */}
+      <StarCursor />
+
       {/* Content */}
       <div className="relative z-10">
         {/* Nav */}
