@@ -3,6 +3,8 @@ import { Shield, Zap, Code2, Layers, ArrowRight, ExternalLink } from "lucide-rea
 import moonLogo from "@/assets/moon-logo.png";
 import cosmosBg from "@/assets/cosmos-bg.jpg";
 
+const cosmosVideo = "/video/cosmos.mp4";
+
 export const Route = createFileRoute("/")({
   component: Index,
 });
@@ -17,16 +19,18 @@ const features = [
 function Index() {
   return (
     <div className="relative min-h-screen overflow-hidden">
-      {/* Cosmic background */}
-      <div
-        className="absolute inset-0 z-0"
-        style={{
-          backgroundImage: `url(${cosmosBg})`,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-        }}
+      {/* Cosmic video background */}
+      <video
+        className="absolute inset-0 z-0 h-full w-full object-cover"
+        src={cosmosVideo}
+        poster={cosmosBg}
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="auto"
       />
-      <div className="absolute inset-0 z-0 bg-gradient-to-b from-background/60 via-background/40 to-background" />
+      <div className="absolute inset-0 z-0 bg-gradient-to-b from-background/50 via-background/30 to-background pointer-events-none" />
 
       {/* Twinkling stars overlay */}
       <div className="absolute inset-0 z-0 pointer-events-none">
