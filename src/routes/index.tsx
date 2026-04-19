@@ -2,8 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Shield, Zap, Code2, Layers, ArrowRight, ExternalLink } from "lucide-react";
 import moonLogo from "@/assets/moon-logo.png";
 import cosmosBg from "@/assets/cosmos-bg.jpg";
-
-const cosmosVideo = "/video/cosmos.mp4";
+import cosmosVideo from "@/assets/cosmos.mp4?url";
 
 export const Route = createFileRoute("/")({
   component: Index,
