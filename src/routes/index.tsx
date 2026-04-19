@@ -53,8 +53,14 @@ function Index() {
         {/* Nav */}
         <header className="container mx-auto flex items-center justify-between px-6 py-6">
           <div className="flex items-center gap-3">
-            <img src={moonLogo} alt="Crystal Systems" className="h-10 w-10 animate-float" />
-            <span className="font-display text-lg font-semibold tracking-wide">Crystal Systems</span>
+            <img
+              src={moonLogo}
+              alt="Crystal Systems"
+              className="h-11 w-11 drop-shadow-[0_0_18px_oklch(0.72_0.22_295_/_0.9)]"
+            />
+            <span className="font-display text-lg font-semibold tracking-wide text-glow">
+              Crystal Systems
+            </span>
           </div>
           <nav className="hidden md:flex items-center gap-2 glass rounded-full px-2 py-2">
             {["Início", "Política de Privacidade", "Termos e Condições"].map((item, i) => (
@@ -73,13 +79,16 @@ function Index() {
 
         {/* Hero */}
         <section className="container mx-auto px-6 pt-20 pb-16 text-center">
-          <img
-            src={moonLogo}
-            alt="Noctilua"
-            width={160}
-            height={160}
-            className="mx-auto h-40 w-40 animate-float drop-shadow-[0_0_40px_oklch(0.72_0.22_295_/_0.8)]"
-          />
+          <div className="relative mx-auto h-44 w-44">
+            <div className="absolute inset-0 rounded-full bg-primary/30 blur-3xl animate-pulse-glow" />
+            <img
+              src={moonLogo}
+              alt="Noctilua"
+              width={176}
+              height={176}
+              className="relative h-44 w-44 animate-float drop-shadow-[0_0_60px_oklch(0.72_0.22_295_/_0.95)]"
+            />
+          </div>
           <h1 className="mt-8 font-display text-7xl md:text-8xl font-semibold text-glow tracking-wider">
             Noctilua
           </h1>
