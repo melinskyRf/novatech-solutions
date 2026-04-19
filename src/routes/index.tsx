@@ -32,22 +32,8 @@ function Index() {
       />
       <div className="absolute inset-0 z-0 bg-gradient-to-b from-background/50 via-background/30 to-background pointer-events-none" />
 
-      {/* Twinkling stars overlay */}
-      <div className="absolute inset-0 z-0 pointer-events-none">
-        {Array.from({ length: 40 }).map((_, i) => (
-          <div
-            key={i}
-            className="absolute rounded-full bg-white animate-twinkle"
-            style={{
-              width: `${Math.random() * 3 + 1}px`,
-              height: `${Math.random() * 3 + 1}px`,
-              top: `${Math.random() * 100}%`,
-              left: `${Math.random() * 100}%`,
-              animationDelay: `${Math.random() * 3}s`,
-            }}
-          />
-        ))}
-      </div>
+      {/* Floating stardust particles */}
+      <StarDust count={70} />
 
       {/* Content */}
       <div className="relative z-10">
