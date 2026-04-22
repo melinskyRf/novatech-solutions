@@ -22,7 +22,7 @@ function Index() {
     <div className="relative min-h-screen overflow-hidden">
       {/* Cosmic video background */}
       <video
-        className="absolute inset-0 z-0 h-full w-full object-cover"
+        className="fixed inset-0 z-0 h-screen w-screen object-cover object-center"
         src={cosmosVideo}
         poster={cosmosBg}
         autoPlay
