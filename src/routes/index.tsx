@@ -21,17 +21,25 @@ function Index() {
   return (
     <div className="relative min-h-screen overflow-hidden">
       {/* Cosmic video background */}
-      <video
-        className="fixed inset-0 z-0 h-screen w-screen object-cover object-center"
-        src={cosmosVideo}
-        poster={cosmosBg}
-        autoPlay
-        loop
-        muted
-        playsInline
-        preload="auto"
-      />
-      <div className="absolute inset-0 z-0 bg-gradient-to-b from-background/50 via-background/30 to-background pointer-events-none" />
+      {/* Cosmic video background — fixed, centered, responsive object-position */}
+      <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none">
+        <video
+          className="absolute left-1/2 top-1/2 h-full w-full min-h-full min-w-full -translate-x-1/2 -translate-y-1/2 object-cover object-[50%_40%] sm:object-[50%_45%] md:object-center"
+          src={cosmosVideo}
+          poster={cosmosBg}
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+        />
+        {/* Blur + dark overlay for readability */}
+        <div className="absolute inset-0 backdrop-blur-[2px]" />
+        <div className="absolute inset-0 bg-background/55" />
+        <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/20 to-background/90" />
+        {/* Subtle vignette */}
+        <div className="absolute inset-0 [background:radial-gradient(ellipse_at_center,transparent_40%,oklch(0_0_0/0.55)_100%)]" />
+      </div>
 
       {/* Floating stardust particles */}
       <StarDust count={70} />
