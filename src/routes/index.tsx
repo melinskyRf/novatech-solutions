@@ -152,6 +152,70 @@ function Index() {
           </div>
         </section>
 
+        {/* Roadmap */}
+        <section className="container mx-auto px-6 pt-4 pb-20">
+          <div className="text-center mb-12 animate-fade-up" style={{ animationDelay: "0.7s" }}>
+            <div className="inline-flex items-center gap-2 glass rounded-full px-4 py-1.5 text-xs uppercase tracking-[0.25em] text-muted-foreground">
+              <Sparkles className="h-3.5 w-3.5 text-primary" />
+              Roadmap
+            </div>
+            <h2 className="mt-4 font-display text-4xl md:text-5xl text-gradient">A jornada do Noctilua</h2>
+            <p className="mt-3 text-muted-foreground max-w-xl mx-auto">
+              Acompanhe cada fase do desenvolvimento — da fundação ao lançamento público.
+            </p>
+          </div>
+
+          <div className="relative max-w-5xl mx-auto">
+            {/* Timeline line */}
+            <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-primary/40 to-transparent md:-translate-x-1/2" />
+
+            <div className="space-y-8">
+              {roadmap.map((item, i) => {
+                const meta = statusMeta[item.status];
+                const Icon = meta.icon;
+                const isLeft = i % 2 === 0;
+                return (
+                  <div
+                    key={item.title}
+                    className={`relative flex items-start gap-6 md:gap-0 animate-fade-up ${
+                      isLeft ? "md:flex-row" : "md:flex-row-reverse"
+                    }`}
+                    style={{ animationDelay: `${0.8 + i * 0.15}s` }}
+                  >
+                    {/* Node */}
+                    <div className="absolute left-4 md:left-1/2 top-6 -translate-x-1/2 z-10">
+                      <div
+                        className={`flex h-9 w-9 items-center justify-center rounded-full border ${meta.tone} shadow-[0_0_20px_oklch(0.72_0.22_295_/_0.4)] backdrop-blur-md`}
+                      >
+                        <Icon className={`h-4 w-4 ${item.status === "in-progress" ? "animate-spin" : ""}`} />
+                      </div>
+                    </div>
+
+                    {/* Card */}
+                    <div className="md:w-1/2" />
+                    <div className={`md:w-1/2 pl-14 md:pl-0 ${isLeft ? "md:pr-12" : "md:pl-12"}`}>
+                      <div className="glass rounded-2xl p-6 transition-all duration-500 hover:-translate-y-1 hover:bg-primary/10 hover:border-primary/40">
+                        <div className="flex items-center justify-between gap-3 mb-2">
+                          <span className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
+                            {item.phase}
+                          </span>
+                          <span
+                            className={`text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full border ${meta.tone}`}
+                          >
+                            {meta.label}
+                          </span>
+                        </div>
+                        <h3 className="font-display text-xl font-semibold text-glow mb-2">{item.title}</h3>
+                        <p className="text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
         {/* Features */}
         <section className="container mx-auto px-6 py-20">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
