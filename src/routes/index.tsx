@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Shield, Zap, Code2, Layers, ArrowRight, ExternalLink, CheckCircle2, Loader2, Circle, Sparkles } from "lucide-react";
+import { Shield, Zap, Code2, Layers, ArrowRight, ExternalLink, CheckCircle2, Loader2, Circle, Sparkles, Rocket, Bell } from "lucide-react";
 import { StarDust } from "@/components/StarDust";
 import { StarCursor } from "@/components/StarCursor";
 import { AdaptiveVideoBackground } from "@/components/AdaptiveVideoBackground";
