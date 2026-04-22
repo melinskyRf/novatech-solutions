@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Shield, Zap, Code2, Layers, ArrowRight, ExternalLink } from "lucide-react";
+import { Shield, Zap, Code2, Layers, ArrowRight, ExternalLink, CheckCircle2, Loader2, Circle, Sparkles } from "lucide-react";
 import { StarDust } from "@/components/StarDust";
 import { StarCursor } from "@/components/StarCursor";
 import { AdaptiveVideoBackground } from "@/components/AdaptiveVideoBackground";
@@ -17,6 +17,40 @@ const features = [
   { icon: Code2, title: "Implementação", desc: "Scripts personalizados e APIs robustas." },
   { icon: Layers, title: "Flexibilidade", desc: "Ajustável às suas necessidades e fluxo de trabalho." },
 ];
+
+type RoadmapStatus = "done" | "in-progress" | "planned";
+const roadmap: { phase: string; title: string; desc: string; status: RoadmapStatus }[] = [
+  {
+    phase: "Fase 01",
+    title: "Fundação",
+    desc: "Arquitetura central, identidade visual e sistema de injeção base.",
+    status: "done",
+  },
+  {
+    phase: "Fase 02",
+    title: "Core do Executor",
+    desc: "Bypass refinado, suporte completo a APIs e estabilidade aprimorada.",
+    status: "in-progress",
+  },
+  {
+    phase: "Fase 03",
+    title: "Hub de Scripts",
+    desc: "Biblioteca integrada, favoritos e atualizações automáticas.",
+    status: "planned",
+  },
+  {
+    phase: "Fase 04",
+    title: "Lançamento Público",
+    desc: "Beta aberta, painel de comunidade e sistema de telemetria opcional.",
+    status: "planned",
+  },
+];
+
+const statusMeta: Record<RoadmapStatus, { label: string; icon: typeof CheckCircle2; tone: string }> = {
+  done: { label: "Concluído", icon: CheckCircle2, tone: "text-emerald-300 border-emerald-300/40 bg-emerald-300/10" },
+  "in-progress": { label: "Em andamento", icon: Loader2, tone: "text-primary border-primary/50 bg-primary/15" },
+  planned: { label: "Planejado", icon: Circle, tone: "text-muted-foreground border-border bg-foreground/5" },
+};
 
 function Index() {
   return (
