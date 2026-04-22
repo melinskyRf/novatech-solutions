@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Shield, Zap, Code2, Layers, ArrowRight, ExternalLink } from "lucide-react";
 import { StarDust } from "@/components/StarDust";
 import { StarCursor } from "@/components/StarCursor";
+import { AdaptiveVideoBackground } from "@/components/AdaptiveVideoBackground";
 import moonLogo from "@/assets/moon-logo.png";
 import cosmosBg from "@/assets/cosmos-bg.jpg";
 import cosmosVideo from "@/assets/cosmos.mp4?url";
@@ -20,26 +21,8 @@ const features = [
 function Index() {
   return (
     <div className="relative min-h-screen overflow-hidden">
-      {/* Cosmic video background */}
-      {/* Cosmic video background — fixed, centered, responsive object-position */}
-      <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none">
-        <video
-          className="absolute left-1/2 top-1/2 h-full w-full min-h-full min-w-full -translate-x-1/2 -translate-y-1/2 object-cover object-[50%_40%] sm:object-[50%_45%] md:object-center"
-          src={cosmosVideo}
-          poster={cosmosBg}
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="auto"
-        />
-        {/* Blur + dark overlay for readability */}
-        <div className="absolute inset-0 backdrop-blur-[2px]" />
-        <div className="absolute inset-0 bg-background/55" />
-        <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/20 to-background/90" />
-        {/* Subtle vignette */}
-        <div className="absolute inset-0 [background:radial-gradient(ellipse_at_center,transparent_40%,oklch(0_0_0/0.55)_100%)]" />
-      </div>
+      {/* Cosmic video background with adaptive contrast */}
+      <AdaptiveVideoBackground src={cosmosVideo} poster={cosmosBg} />
 
       {/* Floating stardust particles */}
       <StarDust count={70} />
@@ -50,8 +33,8 @@ function Index() {
       {/* Content */}
       <div className="relative z-10">
         {/* Nav */}
-        <header className="container mx-auto flex items-center justify-between px-6 py-6">
-          <div className="flex items-center gap-3">
+        <header className="container relative mx-auto flex items-center justify-between gap-4 px-6 py-6">
+          <div className="flex items-center gap-3 shrink-0">
             <img
               src={moonLogo}
               alt="Crystal Systems"
@@ -61,7 +44,7 @@ function Index() {
               Crystal Systems
             </span>
           </div>
-          <nav className="hidden md:flex items-center gap-2 glass rounded-full px-2 py-2">
+          <nav className="hidden md:flex items-center gap-1 glass rounded-full px-2 py-2 mx-auto absolute left-1/2 -translate-x-1/2">
             {["Início", "Política de Privacidade", "Termos e Condições"].map((item, i) => (
               <a
                 key={item}
@@ -74,10 +57,11 @@ function Index() {
               </a>
             ))}
           </nav>
+          <div className="hidden md:block w-[180px] shrink-0" aria-hidden />
         </header>
 
         {/* Hero */}
-        <section className="container mx-auto px-6 pt-20 pb-16 text-center">
+        <section className="container mx-auto flex min-h-[80vh] flex-col items-center justify-center px-6 pt-16 pb-20 text-center">
           <div className="relative mx-auto h-44 w-44">
             <div className="absolute inset-0 rounded-full bg-primary/30 blur-3xl animate-pulse-glow" />
             <img
