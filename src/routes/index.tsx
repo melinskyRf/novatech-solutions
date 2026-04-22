@@ -33,7 +33,7 @@ function Index() {
       {/* Content */}
       <div className="relative z-10">
         {/* Nav */}
-        <header className="container mx-auto flex items-center justify-between gap-4 px-6 py-6">
+        <header className="container relative mx-auto flex items-center justify-between gap-4 px-6 py-6">
           <div className="flex items-center gap-3 shrink-0">
             <img
               src={moonLogo}
