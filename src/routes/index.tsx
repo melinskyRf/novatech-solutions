@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Shield, Zap, Code2, Layers, ArrowRight, ExternalLink, CheckCircle2, Loader2, Circle, Sparkles } from "lucide-react";
+import { Shield, Zap, Code2, Layers, ArrowRight, ExternalLink, CheckCircle2, Loader2, Circle, Sparkles, Rocket, Bell } from "lucide-react";
 import { StarDust } from "@/components/StarDust";
 import { StarCursor } from "@/components/StarCursor";
 import { AdaptiveVideoBackground } from "@/components/AdaptiveVideoBackground";
@@ -163,6 +163,19 @@ function Index() {
             <p className="mt-3 text-muted-foreground max-w-xl mx-auto">
               Acompanhe cada fase do desenvolvimento — da fundação ao lançamento público.
             </p>
+            {/* Progress bar */}
+            <div className="mt-8 max-w-md mx-auto">
+              <div className="flex items-center justify-between text-xs text-muted-foreground mb-2">
+                <span className="uppercase tracking-[0.2em]">Progresso geral</span>
+                <span className="text-primary font-semibold">37%</span>
+              </div>
+              <div className="h-2 rounded-full bg-foreground/10 overflow-hidden border border-border/40">
+                <div
+                  className="h-full rounded-full bg-gradient-to-r from-primary via-accent to-primary shadow-[0_0_20px_oklch(0.72_0.22_295_/_0.7)] animate-pulse-glow"
+                  style={{ width: "37%" }}
+                />
+              </div>
+            </div>
           </div>
 
           <div className="relative max-w-5xl mx-auto">
@@ -212,6 +225,50 @@ function Index() {
                   </div>
                 );
               })}
+            </div>
+          </div>
+
+          {/* CTA */}
+          <div
+            className="mt-16 max-w-3xl mx-auto animate-fade-up"
+            style={{ animationDelay: `${0.8 + roadmap.length * 0.15}s` }}
+          >
+            <div className="relative glass rounded-3xl p-8 md:p-10 text-center overflow-hidden border-primary/30">
+              {/* Glow accents */}
+              <div className="absolute -top-20 -left-20 h-60 w-60 rounded-full bg-primary/20 blur-3xl" />
+              <div className="absolute -bottom-20 -right-20 h-60 w-60 rounded-full bg-accent/20 blur-3xl" />
+
+              <div className="relative">
+                <div className="inline-flex items-center gap-2 glass rounded-full px-3 py-1 text-[10px] uppercase tracking-[0.25em] text-primary mb-4">
+                  <Rocket className="h-3 w-3" />
+                  Em breve
+                </div>
+                <h3 className="font-display text-2xl md:text-3xl text-glow mb-3">
+                  Seja o primeiro a testar
+                </h3>
+                <p className="text-sm md:text-base text-muted-foreground max-w-lg mx-auto mb-6">
+                  Entre na nossa comunidade e receba acesso antecipado, novidades e atualizações exclusivas do Noctilua.
+                </p>
+                <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+                  <a
+                    href="https://discord.gg/2NvTBz4"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group relative inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-primary to-accent px-7 py-3 text-foreground font-semibold text-sm shadow-[0_0_30px_oklch(0.72_0.22_295_/_0.5)] hover:shadow-[0_0_45px_oklch(0.72_0.22_295_/_0.8)] hover:scale-105 transition-all duration-300"
+                  >
+                    <Bell className="h-4 w-4" />
+                    Quero ser avisado
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  </a>
+                  <a
+                    href="#"
+                    className="glass inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm hover:bg-primary/15 hover:border-primary/40 transition"
+                  >
+                    Ver detalhes completos
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
         </section>
