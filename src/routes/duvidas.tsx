@@ -57,7 +57,7 @@ function DuvidasPage() {
             <span className="glass inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs uppercase tracking-widest text-primary">
               <HelpCircle className="h-3.5 w-3.5" /> FAQ
             </span>
-            <h1 className="mt-6 font-display text-5xl md:text-7xl font-semibold text-glow tracking-wider">
+            <h1 className="mt-6 font-display text-5xl md:text-7xl font-semibold text-glow text-aura-strong tracking-wider">
               Dúvidas
             </h1>
             <p className="mt-6 text-lg text-muted-foreground max-w-2xl mx-auto">

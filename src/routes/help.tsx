@@ -30,7 +30,7 @@ function HelpPage() {
             <span className="glass inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs uppercase tracking-widest text-primary">
               <LifeBuoy className="h-3.5 w-3.5" /> Central de Ajuda
             </span>
-            <h1 className="mt-6 font-display text-5xl md:text-7xl font-semibold text-glow tracking-wider">
+            <h1 className="mt-6 font-display text-5xl md:text-7xl font-semibold text-glow text-aura-strong tracking-wider">
               Help
             </h1>
             <p className="mt-6 text-lg text-muted-foreground max-w-2xl mx-auto">
@@ -51,7 +51,7 @@ function HelpPage() {
                 <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-primary/20 text-primary">
                   <c.icon className="h-6 w-6" />
                 </div>
-                <h3 className="mt-4 font-display text-xl font-semibold">{c.title}</h3>
+                <h3 className="mt-4 font-display text-xl font-semibold text-aura-soft">{c.title}</h3>
                 <p className="mt-2 text-sm text-muted-foreground">{c.desc}</p>
                 <span className="mt-4 inline-flex items-center gap-1.5 text-sm text-primary group-hover:gap-2.5 transition-all">
                   {c.cta} <ArrowRight className="h-3.5 w-3.5" />
@@ -61,7 +61,7 @@ function HelpPage() {
           </div>
 
           <div className="mt-16 glass rounded-3xl p-10 border border-primary/20 text-center animate-fade-up">
-            <h2 className="font-display text-3xl font-semibold text-glow">Não achou o que procura?</h2>
+            <h2 className="font-display text-3xl font-semibold text-glow text-aura-soft">Não achou o que procura?</h2>
             <p className="mt-3 text-muted-foreground">Visite nossa seção de Dúvidas Frequentes.</p>
             <Link
               to="/duvidas"
