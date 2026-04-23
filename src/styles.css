@@ -122,3 +122,21 @@
 .animate-twinkle { animation: twinkle 3s ease-in-out infinite; }
 .animate-pulse-glow { animation: pulse-glow 4s ease-in-out infinite; }
 .animate-fade-up { animation: fade-up 0.8s ease-out backwards; }
+
+/* Route transitions: subtle fade + slight rise on each new route */
+@keyframes route-enter {
+  0% { opacity: 0; transform: translateY(6px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.route-transition { animation: route-enter 280ms cubic-bezier(0.22, 1, 0.36, 1); will-change: opacity, transform; }
+
+/* Top progress bar shown during route chunk loading */
+@keyframes route-progress {
+  0% { transform: translateX(-100%); }
+  60% { transform: translateX(0%); }
+  100% { transform: translateX(40%); }
+}
+.route-progress-bar { animation: route-progress 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+
+/* Smooth nav indicator transition (no JS layout animation needed) */
+.nav-indicator { transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), width 320ms cubic-bezier(0.22, 1, 0.36, 1); }

@@ -2,6 +2,7 @@ import { Outlet, Link, createRootRoute, HeadContent, Scripts } from "@tanstack/r
 import { AdaptiveVideoBackground } from "@/components/AdaptiveVideoBackground";
 import { StarDust } from "@/components/StarDust";
 import { StarCursor } from "@/components/StarCursor";
+import { RouteTransition } from "@/components/RouteTransition";
 import cosmosBg from "@/assets/cosmos-bg.jpg";
 import cosmosVideo from "@/assets/cosmos.mp4?url";
 
@@ -74,6 +75,7 @@ function RootComponent() {
       <AdaptiveVideoBackground src={cosmosVideo} poster={cosmosBg} />
       <StarDust count={70} />
       <StarCursor />
+      <RouteTransition />
       <Outlet />
     </>
   );

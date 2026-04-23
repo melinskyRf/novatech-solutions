@@ -49,7 +49,7 @@ const statusMeta: Record<RoadmapStatus, { label: string; icon: typeof CheckCircl
 
 function Index() {
   return (
-    <div className="relative min-h-screen overflow-hidden">
+    <div className="relative min-h-screen overflow-hidden route-transition">
       {/* Content */}
       <div className="relative z-10">
         {/* Nav */}
