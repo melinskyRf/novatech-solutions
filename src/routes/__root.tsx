@@ -3,6 +3,7 @@ import { AdaptiveVideoBackground } from "@/components/AdaptiveVideoBackground";
 import { StarDust } from "@/components/StarDust";
 import { StarCursor } from "@/components/StarCursor";
 import { RouteTransition } from "@/components/RouteTransition";
+import { RoutePrefetcher } from "@/components/RoutePrefetcher";
 import cosmosBg from "@/assets/cosmos-bg.jpg";
 import cosmosVideo from "@/assets/cosmos.mp4?url";
 
@@ -76,6 +77,7 @@ function RootComponent() {
       <StarDust count={70} />
       <StarCursor />
       <RouteTransition />
+      <RoutePrefetcher />
       <Outlet />
     </>
   );

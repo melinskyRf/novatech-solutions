@@ -78,7 +78,7 @@ export const SiteHeader = memo(function SiteHeader() {
               ref={(el) => {
                 itemRefs.current[to] = el;
               }}
-              preload="intent"
+              preload="viewport"
               activeOptions={{ exact: true }}
               className={`relative z-10 flex items-center gap-1.5 px-4 py-1.5 text-sm rounded-full transition-colors duration-200 ${
                 isActive
