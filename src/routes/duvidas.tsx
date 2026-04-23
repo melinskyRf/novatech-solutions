@@ -49,7 +49,7 @@ const faqs = [
 
 function DuvidasPage() {
   return (
-    <div className="relative min-h-screen overflow-hidden">
+    <div className="relative min-h-screen overflow-hidden route-transition">
       <div className="relative z-10">
         <SiteHeader />
         <main className="container mx-auto px-6 py-16 max-w-4xl">
