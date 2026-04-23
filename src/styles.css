@@ -92,6 +92,42 @@
   .text-glow {
     text-shadow: 0 0 40px oklch(0.72 0.22 295 / 0.8), 0 0 80px oklch(0.65 0.25 320 / 0.4);
   }
+  /* Subtle aura behind text — uses a pseudo blur layer instead of heavy text-shadow */
+  .text-aura {
+    position: relative;
+    isolation: isolate;
+  }
+  .text-aura::before {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    color: oklch(0.72 0.22 295 / 0.55);
+    filter: blur(18px);
+    pointer-events: none;
+    user-select: none;
+    transform: translateZ(0);
+  }
+  .text-aura-soft {
+    text-shadow:
+      0 0 12px oklch(0.72 0.22 295 / 0.45),
+      0 0 28px oklch(0.65 0.25 320 / 0.25);
+  }
+  .text-aura-strong {
+    text-shadow:
+      0 0 14px oklch(0.72 0.22 295 / 0.65),
+      0 0 36px oklch(0.65 0.25 320 / 0.45),
+      0 0 70px oklch(0.6 0.22 250 / 0.3);
+  }
+  /* Gradient border helper (use on .glass cards) */
+  .border-aura {
+    border: 1px solid transparent;
+    background-image:
+      linear-gradient(oklch(0.18 0.06 280 / 0.5), oklch(0.18 0.06 280 / 0.5)),
+      linear-gradient(135deg, oklch(0.72 0.22 295 / 0.5), oklch(0.65 0.25 320 / 0.3), oklch(0.6 0.22 250 / 0.4));
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+  }
 }
 
 @keyframes float {
