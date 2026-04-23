@@ -1,4 +1,9 @@
 import { Outlet, Link, createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
+import { AdaptiveVideoBackground } from "@/components/AdaptiveVideoBackground";
+import { StarDust } from "@/components/StarDust";
+import { StarCursor } from "@/components/StarCursor";
+import cosmosBg from "@/assets/cosmos-bg.jpg";
+import cosmosVideo from "@/assets/cosmos.mp4?url";
 
 import appCss from "../styles.css?url";
 
@@ -63,5 +68,13 @@ function RootShell({ children }: { children: React.ReactNode }) {
 }
 
 function RootComponent() {
-  return <Outlet />;
+  return (
+    <>
+      {/* Persistent cosmic background — doesn't remount between routes */}
+      <AdaptiveVideoBackground src={cosmosVideo} poster={cosmosBg} />
+      <StarDust count={70} />
+      <StarCursor />
+      <Outlet />
+    </>
+  );
 }
