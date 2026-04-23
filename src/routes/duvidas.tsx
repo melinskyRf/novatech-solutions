@@ -65,7 +65,7 @@ function DuvidasPage() {
             </p>
           </div>
 
-          <div className="mt-12 glass rounded-3xl p-6 md:p-10 border border-primary/15 animate-fade-up">
+          <div className="mt-12 border-aura rounded-3xl p-6 md:p-10 animate-fade-up shadow-[0_10px_60px_oklch(0.72_0.22_295_/_0.18)]">
             <Accordion type="single" collapsible className="w-full">
               {faqs.map((f, i) => (
                 <AccordionItem key={i} value={`item-${i}`} className="border-primary/15">

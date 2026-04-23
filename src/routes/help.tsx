@@ -45,7 +45,7 @@ function HelpPage() {
                 href={c.href}
                 target={c.href.startsWith("http") ? "_blank" : undefined}
                 rel="noreferrer"
-                className="glass rounded-2xl p-6 border border-primary/15 hover:border-primary/40 transition-all hover:-translate-y-1 animate-fade-up block group"
+                className="border-aura rounded-2xl p-6 transition-all hover:-translate-y-1 hover:shadow-[0_10px_40px_oklch(0.72_0.22_295_/_0.25)] animate-fade-up block group"
                 style={{ animationDelay: `${0.15 * (i + 1)}s` }}
               >
                 <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-primary/20 text-primary">
@@ -60,7 +60,7 @@ function HelpPage() {
             ))}
           </div>
 
-          <div className="mt-16 glass rounded-3xl p-10 border border-primary/20 text-center animate-fade-up">
+          <div className="mt-16 border-aura rounded-3xl p-10 text-center animate-fade-up shadow-[0_10px_60px_oklch(0.72_0.22_295_/_0.2)]">
             <h2 className="font-display text-3xl font-semibold text-glow text-aura-soft">Não achou o que procura?</h2>
             <p className="mt-3 text-muted-foreground">Visite nossa seção de Dúvidas Frequentes.</p>
             <Link
