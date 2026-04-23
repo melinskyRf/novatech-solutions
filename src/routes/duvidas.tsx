@@ -57,7 +57,7 @@ function DuvidasPage() {
             <span className="glass inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs uppercase tracking-widest text-primary">
               <HelpCircle className="h-3.5 w-3.5" /> FAQ
             </span>
-            <h1 className="mt-6 font-display text-5xl md:text-7xl font-semibold text-glow tracking-wider">
+            <h1 className="mt-6 font-display text-5xl md:text-7xl font-semibold text-glow text-aura-strong tracking-wider">
               Dúvidas
             </h1>
             <p className="mt-6 text-lg text-muted-foreground max-w-2xl mx-auto">
@@ -65,7 +65,7 @@ function DuvidasPage() {
             </p>
           </div>
 
-          <div className="mt-12 glass rounded-3xl p-6 md:p-10 border border-primary/15 animate-fade-up">
+          <div className="mt-12 border-aura rounded-3xl p-6 md:p-10 animate-fade-up shadow-[0_10px_60px_oklch(0.72_0.22_295_/_0.18)]">
             <Accordion type="single" collapsible className="w-full">
               {faqs.map((f, i) => (
                 <AccordionItem key={i} value={`item-${i}`} className="border-primary/15">

@@ -30,7 +30,7 @@ function AboutPage() {
             <span className="glass inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs uppercase tracking-widest text-primary">
               <Sparkles className="h-3.5 w-3.5" /> About Us
             </span>
-            <h1 className="mt-6 font-display text-5xl md:text-7xl font-semibold text-glow tracking-wider">
+            <h1 className="mt-6 font-display text-5xl md:text-7xl font-semibold text-glow text-aura-strong tracking-wider">
               Crystal Systems
             </h1>
             <p className="mt-6 text-lg text-muted-foreground max-w-2xl mx-auto">
@@ -40,22 +40,22 @@ function AboutPage() {
 
           <div className="mt-16 grid gap-6 md:grid-cols-3">
             {pillars.map((p, i) => (
-              <div
+            <div
                 key={p.title}
-                className="glass rounded-2xl p-6 border border-primary/15 hover:border-primary/40 transition-all hover:-translate-y-1 animate-fade-up"
+                className="border-aura rounded-2xl p-6 transition-all hover:-translate-y-1 hover:shadow-[0_10px_40px_oklch(0.72_0.22_295_/_0.25)] animate-fade-up"
                 style={{ animationDelay: `${0.15 * (i + 1)}s` }}
               >
                 <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-primary/20 text-primary">
                   <p.icon className="h-6 w-6" />
                 </div>
-                <h3 className="mt-4 font-display text-xl font-semibold">{p.title}</h3>
+                <h3 className="mt-4 font-display text-xl font-semibold text-aura-soft">{p.title}</h3>
                 <p className="mt-2 text-sm text-muted-foreground">{p.desc}</p>
               </div>
             ))}
           </div>
 
-          <div className="mt-16 glass rounded-3xl p-10 border border-primary/20 text-center animate-fade-up">
-            <h2 className="font-display text-3xl md:text-4xl font-semibold text-glow">Nossa missão</h2>
+          <div className="mt-16 border-aura rounded-3xl p-10 text-center animate-fade-up shadow-[0_10px_60px_oklch(0.72_0.22_295_/_0.2)]">
+            <h2 className="font-display text-3xl md:text-4xl font-semibold text-glow text-aura-soft">Nossa missão</h2>
             <p className="mt-4 text-muted-foreground max-w-2xl mx-auto">
               Empoderar criadores e jogadores com ferramentas que respeitam sua inteligência e seu tempo. Acreditamos em transparência, comunidade e na busca constante pela excelência.
             </p>

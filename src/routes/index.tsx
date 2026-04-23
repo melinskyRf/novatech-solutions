@@ -101,7 +101,7 @@ function Index() {
             />
           </div>
           <h1
-            className="mt-8 font-display text-7xl md:text-8xl font-semibold text-glow tracking-wider animate-fade-up"
+            className="mt-8 font-display text-7xl md:text-8xl font-semibold text-glow text-aura-strong tracking-wider animate-fade-up"
             style={{ animationDelay: "0.2s" }}
           >
             Noctilua
@@ -153,7 +153,7 @@ function Index() {
               <Sparkles className="h-3.5 w-3.5 text-primary" />
               Roadmap
             </div>
-            <h2 className="mt-4 font-display text-4xl md:text-5xl text-gradient">A jornada do Noctilua</h2>
+            <h2 className="mt-4 font-display text-4xl md:text-5xl text-gradient text-aura-soft">A jornada do Noctilua</h2>
             <p className="mt-3 text-muted-foreground max-w-xl mx-auto">
               Acompanhe cada fase do desenvolvimento — da fundação ao lançamento público.
             </p>
@@ -212,7 +212,7 @@ function Index() {
                             {meta.label}
                           </span>
                         </div>
-                        <h3 className="font-display text-xl font-semibold text-glow mb-2">{item.title}</h3>
+                        <h3 className="font-display text-xl font-semibold text-glow text-aura-soft mb-2">{item.title}</h3>
                         <p className="text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
                       </div>
                     </div>
@@ -237,7 +237,7 @@ function Index() {
                   <Rocket className="h-3 w-3" />
                   Em breve
                 </div>
-                <h3 className="font-display text-2xl md:text-3xl text-glow mb-3">
+                <h3 className="font-display text-2xl md:text-3xl text-glow text-aura-soft mb-3">
                   Seja o primeiro a testar
                 </h3>
                 <p className="text-sm md:text-base text-muted-foreground max-w-lg mx-auto mb-6">
@@ -289,7 +289,7 @@ function Index() {
         {/* About */}
         <section className="container mx-auto px-6 pb-24">
           <div className="glass rounded-3xl p-10 md:p-14 max-w-4xl mx-auto text-center">
-            <h2 className="font-display text-3xl md:text-4xl text-gradient mb-6">Sobre o projeto</h2>
+            <h2 className="font-display text-3xl md:text-4xl text-gradient text-aura-soft mb-6">Sobre o projeto</h2>
             <p className="text-muted-foreground leading-relaxed">
               Este projeto foi criado com o propósito de desenvolver um executor para Roblox — uma ferramenta
               projetada para executar scripts personalizados no ambiente do jogo. O objetivo é oferecer aos
