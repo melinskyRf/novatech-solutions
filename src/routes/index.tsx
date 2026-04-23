@@ -1,11 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Shield, Zap, Code2, Layers, ArrowRight, ExternalLink, CheckCircle2, Loader2, Circle, Sparkles, Rocket, Bell, Home, Info, LifeBuoy, HelpCircle } from "lucide-react";
-import { StarDust } from "@/components/StarDust";
-import { StarCursor } from "@/components/StarCursor";
-import { AdaptiveVideoBackground } from "@/components/AdaptiveVideoBackground";
 import moonLogo from "@/assets/moon-logo.png";
-import cosmosBg from "@/assets/cosmos-bg.jpg";
-import cosmosVideo from "@/assets/cosmos.mp4?url";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -55,15 +50,6 @@ const statusMeta: Record<RoadmapStatus, { label: string; icon: typeof CheckCircl
 function Index() {
   return (
     <div className="relative min-h-screen overflow-hidden">
-      {/* Cosmic video background with adaptive contrast */}
-      <AdaptiveVideoBackground src={cosmosVideo} poster={cosmosBg} />
-
-      {/* Floating stardust particles */}
-      <StarDust count={70} />
-
-      {/* Star cursor with trail */}
-      <StarCursor />
-
       {/* Content */}
       <div className="relative z-10">
         {/* Nav */}

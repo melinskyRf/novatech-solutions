@@ -1,8 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { HelpCircle, ArrowRight } from "lucide-react";
-import { StarDust } from "@/components/StarDust";
-import { StarCursor } from "@/components/StarCursor";
-import { AdaptiveVideoBackground } from "@/components/AdaptiveVideoBackground";
 import { SiteHeader } from "@/components/SiteHeader";
 import {
   Accordion,
@@ -10,8 +7,6 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import cosmosBg from "@/assets/cosmos-bg.jpg";
-import cosmosVideo from "@/assets/cosmos.mp4?url";
 
 export const Route = createFileRoute("/duvidas")({
   head: () => ({
@@ -55,9 +50,6 @@ const faqs = [
 function DuvidasPage() {
   return (
     <div className="relative min-h-screen overflow-hidden">
-      <AdaptiveVideoBackground src={cosmosVideo} poster={cosmosBg} />
-      <StarDust count={70} />
-      <StarCursor />
       <div className="relative z-10">
         <SiteHeader />
         <main className="container mx-auto px-6 py-16 max-w-4xl">
