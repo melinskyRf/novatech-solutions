@@ -61,6 +61,13 @@ export function AdaptiveVideoBackground({ src, poster }: Props) {
       <video
         ref={videoRef}
         className="absolute left-1/2 top-1/2 h-full w-full min-h-full min-w-full -translate-x-1/2 -translate-y-1/2 object-cover object-[50%_42%] sm:object-[50%_45%] md:object-center"
+        style={{
+          // Force GPU compositing + high-quality scaling for crisp 4K rendering
+          transform: "translate3d(-50%, -50%, 0)",
+          willChange: "transform",
+          backfaceVisibility: "hidden",
+          imageRendering: "auto",
+        }}
         src={src}
         poster={poster}
         autoPlay
@@ -68,6 +75,9 @@ export function AdaptiveVideoBackground({ src, poster }: Props) {
         muted
         playsInline
         preload="auto"
+        // Hint browser to keep full source resolution
+        disablePictureInPicture
+        disableRemotePlayback
         crossOrigin="anonymous"
       />
       {/* Adaptive dark overlay — opacity tracks frame luminance */}
