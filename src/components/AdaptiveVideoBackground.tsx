@@ -66,9 +66,7 @@ export function AdaptiveVideoBackground({ src, poster }: Props) {
           transform: "translate3d(-50%, -50%, 0)",
           willChange: "transform",
           backfaceVisibility: "hidden",
-          imageRendering: "high-quality",
-          // @ts-expect-error vendor prefix for Safari/Chromium high-quality scaling
-          WebkitBackfaceVisibility: "hidden",
+          imageRendering: "auto",
         }}
         src={src}
         poster={poster}
