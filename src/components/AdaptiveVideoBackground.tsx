@@ -60,10 +60,10 @@ export function AdaptiveVideoBackground({ src, poster }: Props) {
     <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none">
       <video
         ref={videoRef}
-        className="absolute left-1/2 top-1/2 h-full w-full min-h-full min-w-full -translate-x-1/2 -translate-y-1/2 object-cover object-[50%_42%] sm:object-[50%_45%] md:object-center"
+        className="absolute inset-0 h-full w-full object-cover object-center"
         style={{
-          // Force GPU compositing + high-quality scaling for crisp 4K rendering
-          transform: "translate3d(-50%, -50%, 0)",
+          width: "100vw",
+          height: "100vh",
           willChange: "transform",
           backfaceVisibility: "hidden",
           imageRendering: "auto",
