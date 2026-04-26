@@ -57,7 +57,7 @@ function HelpPage() {
             <h1 className="mt-6 font-display text-5xl md:text-7xl font-semibold text-glow text-aura-strong tracking-wider">
               Help
             </h1>
-            <p className="mt-6 text-lg text-muted-foreground max-w-2xl mx-auto">
+            <p className="mt-6 text-lg text-foreground/90 text-readable max-w-2xl mx-auto">
               Estamos aqui para te ajudar. Escolha o canal mais adequado e nossa equipe responderá o quanto antes.
             </p>
           </div>
@@ -98,7 +98,7 @@ function HelpPage() {
               <h2 className="mt-5 font-display text-3xl md:text-4xl font-semibold text-glow text-aura-soft">
                 Veja o Noctilua em ação
               </h2>
-              <p className="mt-3 text-muted-foreground max-w-xl mx-auto">
+              <p className="mt-3 text-foreground/90 text-readable max-w-xl mx-auto">
                 Um tour rápido pelas principais funcionalidades. Em breve, o vídeo completo aqui.
               </p>
             </div>
@@ -119,7 +119,7 @@ function HelpPage() {
                     </div>
                   </div>
                   <p className="mt-6 font-display text-lg text-aura-soft">Vídeo em breve</p>
-                  <p className="mt-1 text-xs uppercase tracking-[0.3em] text-muted-foreground">
+                  <p className="mt-1 text-xs uppercase tracking-[0.3em] text-foreground/80">
                     Placeholder · aguardando upload
                   </p>
                 </div>
@@ -129,7 +129,7 @@ function HelpPage() {
 
           <div className="mt-16 border-aura rounded-3xl p-10 text-center animate-fade-up shadow-[0_10px_60px_oklch(0.72_0.22_295_/_0.2)]">
             <h2 className="font-display text-3xl font-semibold text-glow text-aura-soft">Não achou o que procura?</h2>
-            <p className="mt-3 text-muted-foreground">Visite nossa seção de Dúvidas Frequentes.</p>
+            <p className="mt-3 text-foreground/90 text-readable">Visite nossa seção de Dúvidas Frequentes.</p>
             <Link
               to="/duvidas"
               className="mt-6 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-primary to-accent px-8 py-3 text-sm font-semibold text-primary-foreground shadow-[0_0_30px_oklch(0.72_0.22_295_/_0.5)] hover:scale-105 transition-transform"
