@@ -47,7 +47,7 @@
   --secondary: oklch(0.25 0.1 280 / 0.6);
   --secondary-foreground: oklch(0.98 0.01 280);
   --muted: oklch(0.25 0.05 280 / 0.4);
-  --muted-foreground: oklch(0.78 0.04 280);
+  --muted-foreground: oklch(0.88 0.03 280);
   --accent: oklch(0.65 0.25 320);
   --accent-foreground: oklch(0.98 0.01 280);
   --destructive: oklch(0.65 0.25 25);
@@ -69,6 +69,8 @@
     color: var(--color-foreground);
     font-family: var(--font-body);
     overflow-x: hidden;
+    /* Subtle global text shadow improves legibility over the video background */
+    text-shadow: 0 1px 2px oklch(0 0 0 / 0.55);
   }
   h1, h2, h3 { font-family: var(--font-display); letter-spacing: 0.02em; }
 }
