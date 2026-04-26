@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Home, Info, LifeBuoy, HelpCircle } from "lucide-react";
+import { Home, Info, LifeBuoy, HelpCircle, Heart } from "lucide-react";
 import { memo, useEffect, useLayoutEffect, useRef, useState } from "react";
 import moonLogo from "@/assets/moon-logo.png";
 
@@ -8,6 +8,7 @@ const navItems = [
   { to: "/about", label: "About", icon: Info },
   { to: "/help", label: "Help", icon: LifeBuoy },
   { to: "/duvidas", label: "Dúvidas", icon: HelpCircle },
+  { to: "/doe", label: "Doe", icon: Heart },
 ] as const;
 
 export const SiteHeader = memo(function SiteHeader() {
