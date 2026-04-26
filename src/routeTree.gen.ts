@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as HelpRouteImport } from './routes/help'
 import { Route as DuvidasRouteImport } from './routes/duvidas'
+import { Route as DoeRouteImport } from './routes/doe'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 
@@ -22,6 +23,11 @@ const HelpRoute = HelpRouteImport.update({
 const DuvidasRoute = DuvidasRouteImport.update({
   id: '/duvidas',
   path: '/duvidas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DoeRoute = DoeRouteImport.update({
+  id: '/doe',
+  path: '/doe',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -38,12 +44,14 @@ const IndexRoute = IndexRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/doe': typeof DoeRoute
   '/duvidas': typeof DuvidasRoute
   '/help': typeof HelpRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/doe': typeof DoeRoute
   '/duvidas': typeof DuvidasRoute
   '/help': typeof HelpRoute
 }
@@ -51,20 +59,22 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/doe': typeof DoeRoute
   '/duvidas': typeof DuvidasRoute
   '/help': typeof HelpRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/duvidas' | '/help'
+  fullPaths: '/' | '/about' | '/doe' | '/duvidas' | '/help'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/duvidas' | '/help'
-  id: '__root__' | '/' | '/about' | '/duvidas' | '/help'
+  to: '/' | '/about' | '/doe' | '/duvidas' | '/help'
+  id: '__root__' | '/' | '/about' | '/doe' | '/duvidas' | '/help'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  DoeRoute: typeof DoeRoute
   DuvidasRoute: typeof DuvidasRoute
   HelpRoute: typeof HelpRoute
 }
@@ -83,6 +93,13 @@ declare module '@tanstack/react-router' {
       path: '/duvidas'
       fullPath: '/duvidas'
       preLoaderRoute: typeof DuvidasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/doe': {
+      id: '/doe'
+      path: '/doe'
+      fullPath: '/doe'
+      preLoaderRoute: typeof DoeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -105,6 +122,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  DoeRoute: DoeRoute,
   DuvidasRoute: DuvidasRoute,
   HelpRoute: HelpRoute,
 }
