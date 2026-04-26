@@ -60,7 +60,7 @@ function DuvidasPage() {
             <h1 className="mt-6 font-display text-5xl md:text-7xl font-semibold text-glow text-aura-strong tracking-wider">
               Dúvidas
             </h1>
-            <p className="mt-6 text-lg text-muted-foreground max-w-2xl mx-auto">
+            <p className="mt-6 text-lg text-foreground/90 text-readable max-w-2xl mx-auto">
               Reunimos as perguntas mais frequentes da comunidade. Se a sua não estiver aqui, fale com a gente.
             </p>
           </div>
@@ -69,17 +69,22 @@ function DuvidasPage() {
             <Accordion type="single" collapsible className="w-full">
               {faqs.map((f, i) => (
                 <AccordionItem key={i} value={`item-${i}`} className="border-primary/15">
-                  <AccordionTrigger className="text-left font-display text-base md:text-lg hover:text-primary">
-                    {f.q}
+                  <AccordionTrigger className="text-left font-display text-base md:text-lg hover:text-primary text-aura-soft">
+                    <span className="flex items-center gap-3">
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-primary/30 to-accent/20 text-xs font-semibold text-primary border border-primary/30">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      {f.q}
+                    </span>
                   </AccordionTrigger>
-                  <AccordionContent className="text-muted-foreground">{f.a}</AccordionContent>
+                  <AccordionContent className="text-foreground/85 text-readable leading-relaxed pl-10">{f.a}</AccordionContent>
                 </AccordionItem>
               ))}
             </Accordion>
           </div>
 
           <div className="mt-12 text-center animate-fade-up">
-            <p className="text-muted-foreground">Ainda com dúvidas?</p>
+            <p className="text-foreground/85 text-readable">Ainda com dúvidas?</p>
             <Link
               to="/help"
               className="mt-4 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-primary to-accent px-8 py-3 text-sm font-semibold text-primary-foreground shadow-[0_0_30px_oklch(0.72_0.22_295_/_0.5)] hover:scale-105 transition-transform"
