@@ -5,7 +5,8 @@ import { StarCursor } from "@/components/StarCursor";
 import { RouteTransition } from "@/components/RouteTransition";
 import { RoutePrefetcher } from "@/components/RoutePrefetcher";
 import cosmosBg from "@/assets/cosmos-bg.jpg";
-import cosmosVideo from "@/assets/cosmos.mp4?url";
+import cosmosVideoAsset from "@/assets/cosmos-generated.mp4.asset.json";
+const cosmosVideo = cosmosVideoAsset.url;
 
 import appCss from "../styles.css?url";
 
