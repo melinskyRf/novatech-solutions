@@ -81,10 +81,10 @@ export const SiteHeader = memo(function SiteHeader() {
               }}
               preload="viewport"
               activeOptions={{ exact: true }}
-              className={`relative z-10 flex items-center gap-1.5 px-4 py-1.5 text-sm rounded-full transition-colors duration-200 ${
+              className={`relative z-10 flex items-center gap-1.5 px-4 py-1.5 text-sm font-medium rounded-full transition-colors duration-200 ${
                 isActive
-                  ? "text-foreground font-medium"
-                  : "text-muted-foreground hover:text-foreground"
+                  ? "text-foreground font-semibold text-readable"
+                  : "text-foreground/85 hover:text-foreground text-readable"
               }`}
             >
               <Icon className={`h-3.5 w-3.5 transition-transform duration-200 ${isActive ? "scale-110" : ""}`} />

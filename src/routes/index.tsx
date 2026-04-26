@@ -74,7 +74,7 @@ function Index() {
             Noctilua
           </h1>
           <p
-            className="mt-4 text-lg text-muted-foreground max-w-xl mx-auto animate-fade-up"
+            className="mt-4 text-lg text-foreground/95 text-readable max-w-xl mx-auto animate-fade-up"
             style={{ animationDelay: "0.4s" }}
           >
             O executor mais elegante para Roblox. Segurança, performance e personalização em um só lugar.
@@ -116,17 +116,17 @@ function Index() {
         {/* Roadmap */}
         <section className="container mx-auto px-6 pt-4 pb-20">
           <div className="text-center mb-12 animate-fade-up" style={{ animationDelay: "0.7s" }}>
-            <div className="inline-flex items-center gap-2 glass rounded-full px-4 py-1.5 text-xs uppercase tracking-[0.25em] text-muted-foreground">
+            <div className="inline-flex items-center gap-2 glass rounded-full px-4 py-1.5 text-xs uppercase tracking-[0.25em] text-foreground/90">
               <Sparkles className="h-3.5 w-3.5 text-primary" />
               Roadmap
             </div>
             <h2 className="mt-4 font-display text-4xl md:text-5xl text-gradient text-aura-soft">A jornada do Noctilua</h2>
-            <p className="mt-3 text-muted-foreground max-w-xl mx-auto">
+            <p className="mt-3 text-foreground/90 text-readable max-w-xl mx-auto">
               Acompanhe cada fase do desenvolvimento — da fundação ao lançamento público.
             </p>
             {/* Progress bar */}
             <div className="mt-8 max-w-md mx-auto">
-              <div className="flex items-center justify-between text-xs text-muted-foreground mb-2">
+              <div className="flex items-center justify-between text-xs text-foreground/85 mb-2">
                 <span className="uppercase tracking-[0.2em]">Progresso geral</span>
                 <span className="text-primary font-semibold">37%</span>
               </div>
@@ -170,7 +170,7 @@ function Index() {
                     <div className={`md:w-1/2 pl-14 md:pl-0 ${isLeft ? "md:pr-12" : "md:pl-12"}`}>
                       <div className="glass rounded-2xl p-6 transition-all duration-500 hover:-translate-y-1 hover:bg-primary/10 hover:border-primary/40">
                         <div className="flex items-center justify-between gap-3 mb-2">
-                          <span className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
+                          <span className="text-xs uppercase tracking-[0.2em] text-foreground/85">
                             {item.phase}
                           </span>
                           <span
@@ -180,7 +180,7 @@ function Index() {
                           </span>
                         </div>
                         <h3 className="font-display text-xl font-semibold text-glow text-aura-soft mb-2">{item.title}</h3>
-                        <p className="text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
+                        <p className="text-sm text-foreground/90 text-readable leading-relaxed">{item.desc}</p>
                       </div>
                     </div>
                   </div>
@@ -207,7 +207,7 @@ function Index() {
                 <h3 className="font-display text-2xl md:text-3xl text-glow text-aura-soft mb-3">
                   Seja o primeiro a testar
                 </h3>
-                <p className="text-sm md:text-base text-muted-foreground max-w-lg mx-auto mb-6">
+                <p className="text-sm md:text-base text-foreground/90 text-readable max-w-lg mx-auto mb-6">
                   Entre na nossa comunidade e receba acesso antecipado, novidades e atualizações exclusivas do Noctilua.
                 </p>
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -246,8 +246,8 @@ function Index() {
                 <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-accent shadow-[0_0_30px_oklch(0.72_0.22_295_/_0.5)] transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6">
                   <f.icon className="h-6 w-6 text-foreground" />
                 </div>
-                <h3 className="font-display text-lg font-semibold tracking-wider uppercase">{f.title}</h3>
-                <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{f.desc}</p>
+                <h3 className="font-display text-lg font-semibold tracking-wider uppercase text-aura-soft">{f.title}</h3>
+                <p className="mt-2 text-sm text-foreground/90 text-readable leading-relaxed">{f.desc}</p>
               </div>
             ))}
           </div>
@@ -257,7 +257,7 @@ function Index() {
         <section className="container mx-auto px-6 pb-24">
           <div className="glass rounded-3xl p-10 md:p-14 max-w-4xl mx-auto text-center">
             <h2 className="font-display text-3xl md:text-4xl text-gradient text-aura-soft mb-6">Sobre o projeto</h2>
-            <p className="text-muted-foreground leading-relaxed">
+            <p className="text-foreground/90 text-readable leading-relaxed">
               Este projeto foi criado com o propósito de desenvolver um executor para Roblox — uma ferramenta
               projetada para executar scripts personalizados no ambiente do jogo. O objetivo é oferecer aos
               usuários uma experiência aprimorada, permitindo automações, melhorias e a criação de
@@ -275,7 +275,7 @@ function Index() {
           </div>
         </section>
 
-        <footer className="border-t border-border/50 py-8 text-center text-sm text-muted-foreground">
+        <footer className="border-t border-border/50 py-8 text-center text-sm text-foreground/80 text-readable">
           © {new Date().getFullYear()} Crystal Systems · Noctilua
         </footer>
       </div>
