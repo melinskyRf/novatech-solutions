@@ -15,9 +15,33 @@ export const Route = createFileRoute("/help")({
 });
 
 const channels = [
-  { icon: MessageCircle, title: "Discord", desc: "Suporte rápido pela nossa comunidade ativa.", href: "https://discord.gg/2NvTBz4", cta: "Entrar no Discord" },
-  { icon: BookOpen, title: "Documentação", desc: "Guias passo a passo para começar e dominar o Noctilua.", href: "#", cta: "Em breve" },
-  { icon: Mail, title: "Contato direto", desc: "Para parcerias e questões formais.", href: "mailto:contact@crystalsystems.dev", cta: "Enviar e-mail" },
+  {
+    icon: MessageCircle,
+    title: "Discord",
+    desc: "Suporte rápido pela nossa comunidade ativa.",
+    href: "https://discord.gg/2NvTBz4",
+    cta: "Entrar no Discord",
+    badge: "Mais rápido",
+    badgeTone: "text-emerald-300 border-emerald-300/40 bg-emerald-300/10",
+  },
+  {
+    icon: BookOpen,
+    title: "Documentação",
+    desc: "Guias passo a passo para começar e dominar o Noctilua.",
+    href: "#",
+    cta: "Em breve",
+    badge: "Em breve",
+    badgeTone: "text-primary border-primary/40 bg-primary/10",
+  },
+  {
+    icon: Mail,
+    title: "Contato direto",
+    desc: "Para parcerias e questões formais.",
+    href: "mailto:contact@crystalsystems.dev",
+    cta: "Enviar e-mail",
+    badge: "Resposta em 48h",
+    badgeTone: "text-foreground/80 border-border bg-foreground/5",
+  },
 ];
 
 function HelpPage() {
@@ -45,15 +69,20 @@ function HelpPage() {
                 href={c.href}
                 target={c.href.startsWith("http") ? "_blank" : undefined}
                 rel="noreferrer"
-                className="border-aura rounded-2xl p-6 transition-all hover:-translate-y-1 hover:shadow-[0_10px_40px_oklch(0.72_0.22_295_/_0.25)] animate-fade-up block group"
+                className="group border-aura rounded-2xl p-6 transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_15px_50px_oklch(0.72_0.22_295_/_0.3)] animate-fade-up block"
                 style={{ animationDelay: `${0.15 * (i + 1)}s` }}
               >
-                <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-primary/20 text-primary">
-                  <c.icon className="h-6 w-6" />
+                <div className="flex items-start justify-between mb-1">
+                  <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-primary/30 to-accent/20 text-primary shadow-[0_0_24px_oklch(0.72_0.22_295_/_0.35)] transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6">
+                    <c.icon className="h-6 w-6" />
+                  </div>
+                  <span className={`text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full border ${c.badgeTone}`}>
+                    {c.badge}
+                  </span>
                 </div>
                 <h3 className="mt-4 font-display text-xl font-semibold text-aura-soft">{c.title}</h3>
-                <p className="mt-2 text-sm text-muted-foreground">{c.desc}</p>
-                <span className="mt-4 inline-flex items-center gap-1.5 text-sm text-primary group-hover:gap-2.5 transition-all">
+                <p className="mt-2 text-sm text-foreground/85 text-readable leading-relaxed">{c.desc}</p>
+                <span className="mt-4 inline-flex items-center gap-1.5 text-sm text-primary group-hover:gap-2.5 transition-all font-medium">
                   {c.cta} <ArrowRight className="h-3.5 w-3.5" />
                 </span>
               </a>
