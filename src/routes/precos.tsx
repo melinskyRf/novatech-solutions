@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Monitor, Terminal, Smartphone, Check, Sparkles, Crown, Zap, ArrowRight, CheckCircle2, Clock, Rocket, Bell, Shield, Star } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
