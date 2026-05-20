@@ -1,6 +1,6 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { Monitor, Terminal, Smartphone, Check, Sparkles, Crown, Zap, ArrowRight, CheckCircle2, Clock } from "lucide-react";
+import { Monitor, Terminal, Smartphone, Check, Sparkles, Crown, Zap, ArrowRight, CheckCircle2, Clock, Rocket, Bell, Shield, Star } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 
 export const Route = createFileRoute("/precos")({
@@ -80,36 +80,7 @@ const platforms: {
     icon: Terminal,
     tagline: "Executor completo para scripts e automações avançadas.",
     status: { available: false, note: "Em desenvolvimento" },
-    plans: [
-      {
-        name: "Starter",
-        price: "R$ 29,90",
-        period: "/mês",
-        icon: Zap,
-        perks: ["Execução básica de scripts", "Hub de scripts", "Atualizações regulares"],
-        cta: "Em breve",
-        available: false,
-      },
-      {
-        name: "Pro",
-        price: "R$ 59,90",
-        period: "/mês",
-        highlight: true,
-        icon: Sparkles,
-        perks: ["APIs completas", "Suporte a múltiplos jogos", "Bypass avançado", "Suporte prioritário"],
-        cta: "Em breve",
-        available: false,
-      },
-      {
-        name: "Lifetime",
-        price: "R$ 499",
-        period: "única",
-        icon: Crown,
-        perks: ["Acesso vitalício", "Todos os recursos Pro", "Cargo VIP", "Beta exclusiva"],
-        cta: "Em breve",
-        available: false,
-      },
-    ],
+    plans: [],
   },
   {
     key: "mobile",
@@ -117,36 +88,7 @@ const platforms: {
     icon: Smartphone,
     tagline: "Versão mobile otimizada para iOS e Android.",
     status: { available: false, note: "Em desenvolvimento" },
-    plans: [
-      {
-        name: "Mensal",
-        price: "R$ 24,90",
-        period: "/mês",
-        icon: Zap,
-        perks: ["1 dispositivo móvel", "iOS ou Android", "Atualizações automáticas"],
-        cta: "Em breve",
-        available: false,
-      },
-      {
-        name: "Pro",
-        price: "R$ 44,90",
-        period: "/mês",
-        highlight: true,
-        icon: Sparkles,
-        perks: ["2 dispositivos", "iOS + Android", "Recursos exclusivos mobile", "Suporte prioritário"],
-        cta: "Em breve",
-        available: false,
-      },
-      {
-        name: "Lifetime",
-        price: "R$ 399",
-        period: "única",
-        icon: Crown,
-        perks: ["Acesso vitalício", "Todas as plataformas mobile", "Cargo VIP", "Suporte premium"],
-        cta: "Em breve",
-        available: false,
-      },
-    ],
+    plans: [],
   },
 ];
 
@@ -215,6 +157,39 @@ function PrecosPage() {
 
         {/* Plans */}
         <section className="container mx-auto px-6 pb-24">
+          {current.plans.length === 0 ? (
+            <div className="max-w-2xl mx-auto">
+              <div className="relative glass rounded-3xl p-10 md:p-14 text-center overflow-hidden border-primary/30 animate-fade-up">
+                <div className="absolute -top-20 -left-20 h-60 w-60 rounded-full bg-primary/20 blur-3xl" />
+                <div className="absolute -bottom-20 -right-20 h-60 w-60 rounded-full bg-accent/20 blur-3xl" />
+                <div className="relative">
+                  <div className="mx-auto mb-5 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-accent shadow-[0_0_30px_oklch(0.72_0.22_295_/_0.5)]">
+                    <Rocket className="h-7 w-7 text-foreground" />
+                  </div>
+                  <div className="inline-flex items-center gap-2 glass rounded-full px-3 py-1 text-[10px] uppercase tracking-[0.25em] text-primary mb-4">
+                    <Clock className="h-3 w-3" />
+                    Em breve
+                  </div>
+                  <h3 className="font-display text-2xl md:text-3xl text-glow text-aura-soft mb-3">
+                    Os planos chegarão em breve
+                  </h3>
+                  <p className="text-sm md:text-base text-foreground/90 text-readable max-w-md mx-auto mb-6">
+                    Estamos finalizando os últimos detalhes. Entre no Discord para ser o primeiro a saber quando lançarmos.
+                  </p>
+                  <a
+                    href="https://discord.gg/2NvTBz4"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-primary to-accent px-7 py-3 text-foreground font-semibold text-sm shadow-[0_0_30px_oklch(0.72_0.22_295_/_0.5)] hover:scale-105 transition-all"
+                  >
+                    <Bell className="h-4 w-4" />
+                    Quero ser avisado
+                    <ArrowRight className="h-4 w-4" />
+                  </a>
+                </div>
+              </div>
+            </div>
+          ) : (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
             {current.plans.map((plan, i) => {
               const Icon = plan.icon;
@@ -272,14 +247,32 @@ function PrecosPage() {
               );
             })}
           </div>
+          )}
 
-          <div className="mt-14 text-center">
-            <Link
-              to="/doe"
-              className="inline-flex items-center gap-2 text-primary hover:text-accent transition text-sm"
-            >
-              Prefere apoiar com uma doação? <ArrowRight className="h-4 w-4" />
-            </Link>
+          {/* Trust strip — destaques para os outros usuários */}
+          <div className="mt-16 max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-4">
+            {[
+              { icon: Shield, title: "100% Seguro", desc: "Código verificado e escaneado por VirusTotal." },
+              { icon: Star, title: "Comunidade ativa", desc: "Centenas de membros no Discord, suporte rápido." },
+              { icon: Sparkles, title: "Atualizações constantes", desc: "Novos recursos e correções toda semana." },
+            ].map((item, i) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.title}
+                  className="glass rounded-2xl p-5 flex items-start gap-3 hover:border-primary/40 hover:-translate-y-1 transition-all animate-fade-up"
+                  style={{ animationDelay: `${0.3 + i * 0.1}s` }}
+                >
+                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-accent shadow-[0_0_20px_oklch(0.72_0.22_295_/_0.45)] shrink-0">
+                    <Icon className="h-5 w-5 text-foreground" />
+                  </div>
+                  <div>
+                    <div className="font-display text-sm font-semibold text-aura-soft">{item.title}</div>
+                    <p className="text-xs text-foreground/85 text-readable mt-1 leading-relaxed">{item.desc}</p>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </section>
       </div>
