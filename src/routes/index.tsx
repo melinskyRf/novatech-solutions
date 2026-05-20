@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Shield, Zap, Code2, Layers, ArrowRight, ExternalLink, CheckCircle2, Loader2, Circle, Sparkles, Rocket, Bell } from "lucide-react";
+import { Shield, Zap, Code2, Layers, ArrowRight, ExternalLink, CheckCircle2, Loader2, Circle, Sparkles, Rocket, Bell, Monitor, Terminal, Smartphone, Tag } from "lucide-react";
 import moonLogo from "@/assets/moon-logo.png";
 import { SiteHeader } from "@/components/SiteHeader";
+import { Link } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -110,6 +111,50 @@ function Index() {
                 Virus Total
               </a>
             </div>
+          </div>
+        </section>
+
+        {/* Versions strip */}
+        <section className="container mx-auto px-6 -mt-4 pb-10">
+          <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-4">
+            {[
+              { icon: Monitor, label: "External", version: "v2.0", available: true },
+              { icon: Terminal, label: "Executor", version: "Em breve", available: false },
+              { icon: Smartphone, label: "iOS / Android", version: "Em breve", available: false },
+            ].map((v) => {
+              const Icon = v.icon;
+              return (
+                <div
+                  key={v.label}
+                  className="glass rounded-2xl p-4 flex items-center gap-3 hover:border-primary/40 transition"
+                >
+                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-accent shadow-[0_0_20px_oklch(0.72_0.22_295_/_0.45)]">
+                    <Icon className="h-5 w-5 text-foreground" />
+                  </div>
+                  <div className="flex-1">
+                    <div className="text-sm font-semibold text-foreground text-readable">{v.label}</div>
+                    <div
+                      className={`text-xs ${
+                        v.available ? "text-emerald-300" : "text-foreground/70"
+                      } text-readable`}
+                    >
+                      {v.available ? `Atual · ${v.version}` : v.version}
+                    </div>
+                  </div>
+                  {v.available && <CheckCircle2 className="h-4 w-4 text-emerald-300" />}
+                </div>
+              );
+            })}
+          </div>
+          <div className="mt-6 text-center">
+            <Link
+              to="/precos"
+              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-primary to-accent px-6 py-2.5 text-sm font-semibold text-foreground shadow-[0_0_30px_oklch(0.72_0.22_295_/_0.5)] hover:scale-105 transition-all"
+            >
+              <Tag className="h-4 w-4" />
+              Ver preços
+              <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
         </section>
 
