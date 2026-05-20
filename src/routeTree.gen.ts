@@ -9,12 +9,18 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as PrecosRouteImport } from './routes/precos'
 import { Route as HelpRouteImport } from './routes/help'
 import { Route as DuvidasRouteImport } from './routes/duvidas'
 import { Route as DoeRouteImport } from './routes/doe'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 
+const PrecosRoute = PrecosRouteImport.update({
+  id: '/precos',
+  path: '/precos',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const HelpRoute = HelpRouteImport.update({
   id: '/help',
   path: '/help',
@@ -47,6 +53,7 @@ export interface FileRoutesByFullPath {
   '/doe': typeof DoeRoute
   '/duvidas': typeof DuvidasRoute
   '/help': typeof HelpRoute
+  '/precos': typeof PrecosRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -54,6 +61,7 @@ export interface FileRoutesByTo {
   '/doe': typeof DoeRoute
   '/duvidas': typeof DuvidasRoute
   '/help': typeof HelpRoute
+  '/precos': typeof PrecosRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -62,13 +70,14 @@ export interface FileRoutesById {
   '/doe': typeof DoeRoute
   '/duvidas': typeof DuvidasRoute
   '/help': typeof HelpRoute
+  '/precos': typeof PrecosRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/doe' | '/duvidas' | '/help'
+  fullPaths: '/' | '/about' | '/doe' | '/duvidas' | '/help' | '/precos'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/doe' | '/duvidas' | '/help'
-  id: '__root__' | '/' | '/about' | '/doe' | '/duvidas' | '/help'
+  to: '/' | '/about' | '/doe' | '/duvidas' | '/help' | '/precos'
+  id: '__root__' | '/' | '/about' | '/doe' | '/duvidas' | '/help' | '/precos'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -77,10 +86,18 @@ export interface RootRouteChildren {
   DoeRoute: typeof DoeRoute
   DuvidasRoute: typeof DuvidasRoute
   HelpRoute: typeof HelpRoute
+  PrecosRoute: typeof PrecosRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/precos': {
+      id: '/precos'
+      path: '/precos'
+      fullPath: '/precos'
+      preLoaderRoute: typeof PrecosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/help': {
       id: '/help'
       path: '/help'
@@ -125,6 +142,7 @@ const rootRouteChildren: RootRouteChildren = {
   DoeRoute: DoeRoute,
   DuvidasRoute: DuvidasRoute,
   HelpRoute: HelpRoute,
+  PrecosRoute: PrecosRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
