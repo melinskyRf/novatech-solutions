@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Shield, Zap, Code2, Layers, ArrowRight, ExternalLink, CheckCircle2, Loader2, Circle, Sparkles, Rocket, Bell, Monitor, Terminal, Smartphone, Tag } from "lucide-react";
+import { Shield, Zap, Code2, Layers, ArrowRight, ExternalLink, CheckCircle2, Sparkles, Rocket, Bell, Monitor, Terminal, Smartphone, Tag } from "lucide-react";
 import moonLogo from "@/assets/moon-logo.png";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Link } from "@tanstack/react-router";
@@ -14,40 +14,6 @@ const features = [
   { icon: Code2, title: "Implementação", desc: "Scripts personalizados e APIs robustas." },
   { icon: Layers, title: "Flexibilidade", desc: "Ajustável às suas necessidades e fluxo de trabalho." },
 ];
-
-type RoadmapStatus = "done" | "in-progress" | "planned";
-const roadmap: { phase: string; title: string; desc: string; status: RoadmapStatus }[] = [
-  {
-    phase: "Fase 01",
-    title: "Fundação",
-    desc: "Arquitetura central, identidade visual e sistema de injeção base.",
-    status: "done",
-  },
-  {
-    phase: "Fase 02",
-    title: "Core do Executor",
-    desc: "Bypass refinado, suporte completo a APIs e estabilidade aprimorada.",
-    status: "in-progress",
-  },
-  {
-    phase: "Fase 03",
-    title: "Hub de Scripts",
-    desc: "Biblioteca integrada, favoritos e atualizações automáticas.",
-    status: "planned",
-  },
-  {
-    phase: "Fase 04",
-    title: "Lançamento Público",
-    desc: "Beta aberta, painel de comunidade e sistema de telemetria opcional.",
-    status: "planned",
-  },
-];
-
-const statusMeta: Record<RoadmapStatus, { label: string; icon: typeof CheckCircle2; tone: string }> = {
-  done: { label: "Concluído", icon: CheckCircle2, tone: "text-emerald-300 border-emerald-300/40 bg-emerald-300/10" },
-  "in-progress": { label: "Em andamento", icon: Loader2, tone: "text-primary border-primary/50 bg-primary/15" },
-  planned: { label: "Planejado", icon: Circle, tone: "text-muted-foreground border-border bg-foreground/5" },
-};
 
 function Index() {
   return (
@@ -158,87 +124,9 @@ function Index() {
           </div>
         </section>
 
-        {/* Roadmap */}
+        {/* Early access CTA */}
         <section className="container mx-auto px-6 pt-4 pb-20">
-          <div className="text-center mb-12 animate-fade-up" style={{ animationDelay: "0.7s" }}>
-            <div className="inline-flex items-center gap-2 glass rounded-full px-4 py-1.5 text-xs uppercase tracking-[0.25em] text-foreground/90">
-              <Sparkles className="h-3.5 w-3.5 text-primary" />
-              Roadmap
-            </div>
-            <h2 className="mt-4 font-display text-4xl md:text-5xl text-gradient text-aura-soft">A jornada do Noctilua</h2>
-            <p className="mt-3 text-foreground/90 text-readable max-w-xl mx-auto">
-              Acompanhe cada fase do desenvolvimento — da fundação ao lançamento público.
-            </p>
-            {/* Progress bar */}
-            <div className="mt-8 max-w-md mx-auto">
-              <div className="flex items-center justify-between text-xs text-foreground/85 mb-2">
-                <span className="uppercase tracking-[0.2em]">Progresso geral</span>
-                <span className="text-primary font-semibold">37%</span>
-              </div>
-              <div className="h-2 rounded-full bg-foreground/10 overflow-hidden border border-border/40">
-                <div
-                  className="h-full rounded-full bg-gradient-to-r from-primary via-accent to-primary shadow-[0_0_20px_oklch(0.72_0.22_295_/_0.7)] animate-pulse-glow"
-                  style={{ width: "37%" }}
-                />
-              </div>
-            </div>
-          </div>
-
-          <div className="relative max-w-5xl mx-auto">
-            {/* Timeline line */}
-            <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-primary/40 to-transparent md:-translate-x-1/2" />
-
-            <div className="space-y-8">
-              {roadmap.map((item, i) => {
-                const meta = statusMeta[item.status];
-                const Icon = meta.icon;
-                const isLeft = i % 2 === 0;
-                return (
-                  <div
-                    key={item.title}
-                    className={`relative flex items-start gap-6 md:gap-0 animate-fade-up ${
-                      isLeft ? "md:flex-row" : "md:flex-row-reverse"
-                    }`}
-                    style={{ animationDelay: `${0.8 + i * 0.15}s` }}
-                  >
-                    {/* Node */}
-                    <div className="absolute left-4 md:left-1/2 top-6 -translate-x-1/2 z-10">
-                      <div
-                        className={`flex h-9 w-9 items-center justify-center rounded-full border ${meta.tone} shadow-[0_0_20px_oklch(0.72_0.22_295_/_0.4)] backdrop-blur-md`}
-                      >
-                        <Icon className={`h-4 w-4 ${item.status === "in-progress" ? "animate-spin" : ""}`} />
-                      </div>
-                    </div>
-
-                    {/* Card */}
-                    <div className="md:w-1/2" />
-                    <div className={`md:w-1/2 pl-14 md:pl-0 ${isLeft ? "md:pr-12" : "md:pl-12"}`}>
-                      <div className="glass rounded-2xl p-6 transition-all duration-500 hover:-translate-y-1 hover:bg-primary/10 hover:border-primary/40">
-                        <div className="flex items-center justify-between gap-3 mb-2">
-                          <span className="text-xs uppercase tracking-[0.2em] text-foreground/85">
-                            {item.phase}
-                          </span>
-                          <span
-                            className={`text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full border ${meta.tone}`}
-                          >
-                            {meta.label}
-                          </span>
-                        </div>
-                        <h3 className="font-display text-xl font-semibold text-glow text-aura-soft mb-2">{item.title}</h3>
-                        <p className="text-sm text-foreground/90 text-readable leading-relaxed">{item.desc}</p>
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* CTA */}
-          <div
-            className="mt-16 max-w-3xl mx-auto animate-fade-up"
-            style={{ animationDelay: `${0.8 + roadmap.length * 0.15}s` }}
-          >
+          <div className="max-w-3xl mx-auto animate-fade-up">
             <div className="relative glass rounded-3xl p-8 md:p-10 text-center overflow-hidden border-primary/30">
               {/* Glow accents */}
               <div className="absolute -top-20 -left-20 h-60 w-60 rounded-full bg-primary/20 blur-3xl" />
