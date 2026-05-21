@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { LifeBuoy, MessageCircle, BookOpen, Mail, ArrowRight, PlayCircle, Film } from "lucide-react";
+import { LifeBuoy, MessageCircle, BookOpen, Mail, ArrowRight, PlayCircle, Film, Monitor, Terminal, Smartphone, Clock } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 
 export const Route = createFileRoute("/help")({
@@ -99,31 +99,52 @@ function HelpPage() {
                 Veja o Noctilua em ação
               </h2>
               <p className="mt-3 text-foreground/90 text-readable max-w-xl mx-auto">
-                Um tour rápido pelas principais funcionalidades. Em breve, o vídeo completo aqui.
+                Um tour rápido por cada plataforma — External, Executor e Mobile.
               </p>
             </div>
 
-            <div className="border-aura rounded-3xl p-2 shadow-[0_20px_80px_oklch(0.72_0.22_295_/_0.25)]">
-              <div className="relative aspect-video w-full overflow-hidden rounded-[1.25rem] bg-background/60">
-                {/* Animated cosmic placeholder */}
-                <div className="absolute inset-0 [background:radial-gradient(ellipse_at_30%_30%,oklch(0.72_0.22_295_/_0.35),transparent_60%),radial-gradient(ellipse_at_70%_70%,oklch(0.65_0.25_320_/_0.3),transparent_60%)]" />
-                <div className="absolute inset-0 [background:linear-gradient(120deg,transparent_30%,oklch(1_0_0_/_0.04)_50%,transparent_70%)] animate-pulse" />
-                <div className="absolute inset-0 [background-image:linear-gradient(oklch(1_0_0_/_0.06)_1px,transparent_1px),linear-gradient(90deg,oklch(1_0_0_/_0.06)_1px,transparent_1px)] [background-size:48px_48px] opacity-40" />
-
-                {/* Center play affordance */}
-                <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-6">
-                  <div className="relative">
-                    <div className="absolute inset-0 rounded-full bg-primary/30 blur-2xl animate-pulse" />
-                    <div className="relative inline-flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-primary to-accent shadow-[0_0_50px_oklch(0.72_0.22_295_/_0.6)]">
-                      <PlayCircle className="h-10 w-10 text-primary-foreground" strokeWidth={1.5} />
+            <div className="space-y-6 max-w-4xl mx-auto">
+              {[
+                { key: "external", label: "External", icon: Monitor, available: true, desc: "Demonstração da versão External v2.0 em execução." },
+                { key: "executor", label: "Executor", icon: Terminal, available: false, desc: "Vídeo do Executor será publicado no lançamento." },
+                { key: "mobile", label: "iOS / Android", icon: Smartphone, available: false, desc: "Vídeo da versão mobile será publicado no lançamento." },
+              ].map((v, i) => {
+                const Icon = v.icon;
+                return (
+                  <div key={v.key} className="border-aura rounded-3xl p-2 shadow-[0_20px_80px_oklch(0.72_0.22_295_/_0.2)] animate-fade-up" style={{ animationDelay: `${0.1 * i}s` }}>
+                    <div className="flex items-center justify-between px-4 pt-3 pb-2">
+                      <div className="flex items-center gap-2">
+                        <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-primary to-accent shadow-[0_0_18px_oklch(0.72_0.22_295_/_0.45)]">
+                          <Icon className="h-4 w-4 text-foreground" />
+                        </span>
+                        <span className="font-display text-base font-semibold text-aura-soft">{v.label}</span>
+                      </div>
+                      <span className={`text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full border ${v.available ? "text-emerald-300 border-emerald-300/40 bg-emerald-300/10" : "text-foreground/80 border-border bg-foreground/5"}`}>
+                        {v.available ? "Disponível" : "Em breve"}
+                      </span>
+                    </div>
+                    <div className="relative aspect-video w-full overflow-hidden rounded-[1.25rem] bg-background/60">
+                      <div className="absolute inset-0 [background:radial-gradient(ellipse_at_30%_30%,oklch(0.72_0.22_295_/_0.35),transparent_60%),radial-gradient(ellipse_at_70%_70%,oklch(0.65_0.25_320_/_0.3),transparent_60%)]" />
+                      <div className="absolute inset-0 [background:linear-gradient(120deg,transparent_30%,oklch(1_0_0_/_0.04)_50%,transparent_70%)] animate-pulse" />
+                      <div className="absolute inset-0 [background-image:linear-gradient(oklch(1_0_0_/_0.06)_1px,transparent_1px),linear-gradient(90deg,oklch(1_0_0_/_0.06)_1px,transparent_1px)] [background-size:48px_48px] opacity-40" />
+                      <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-6">
+                        <div className="relative">
+                          <div className="absolute inset-0 rounded-full bg-primary/30 blur-2xl animate-pulse" />
+                          <div className="relative inline-flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-primary to-accent shadow-[0_0_50px_oklch(0.72_0.22_295_/_0.6)]">
+                            {v.available ? (
+                              <PlayCircle className="h-8 w-8 text-primary-foreground" strokeWidth={1.5} />
+                            ) : (
+                              <Clock className="h-7 w-7 text-primary-foreground" strokeWidth={1.5} />
+                            )}
+                          </div>
+                        </div>
+                        <p className="mt-4 font-display text-base text-aura-soft">{v.available ? "Vídeo em breve" : "Em breve"}</p>
+                        <p className="mt-1 text-[11px] uppercase tracking-[0.3em] text-foreground/80 max-w-xs">{v.desc}</p>
+                      </div>
                     </div>
                   </div>
-                  <p className="mt-6 font-display text-lg text-aura-soft">Vídeo em breve</p>
-                  <p className="mt-1 text-xs uppercase tracking-[0.3em] text-foreground/80">
-                    Placeholder · aguardando upload
-                  </p>
-                </div>
-              </div>
+                );
+              })}
             </div>
           </section>
 

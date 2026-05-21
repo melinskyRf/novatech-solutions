@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { Monitor, Terminal, Smartphone, Check, Sparkles, Crown, Zap, ArrowRight, CheckCircle2, Clock, Rocket, Bell, Shield, Star } from "lucide-react";
+import { Monitor, Terminal, Smartphone, Check, Sparkles, Crown, Zap, ArrowRight, CheckCircle2, Clock, Rocket, Bell, Shield, Star, MessageCircle } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 
 export const Route = createFileRoute("/precos")({
@@ -106,11 +106,11 @@ function PrecosPage() {
             <Sparkles className="h-3.5 w-3.5 text-primary" />
             Preços
           </div>
-          <h1 className="mt-4 font-display text-5xl md:text-6xl text-gradient text-aura-strong">
-            Escolha seu plano
+          <h1 className="mt-4 font-display text-5xl md:text-7xl font-semibold text-glow text-aura-strong tracking-wider">
+            Planos & Preços
           </h1>
-          <p className="mt-3 text-foreground/90 text-readable max-w-xl mx-auto">
-            Três plataformas, três níveis de poder. Encontre o ideal para sua jornada.
+          <p className="mt-6 text-lg text-foreground/90 text-readable max-w-2xl mx-auto">
+            Três plataformas, três níveis de poder. Toda compra é finalizada com segurança diretamente pelo nosso Discord oficial.
           </p>
 
           {/* Platform tabs */}
@@ -230,24 +230,59 @@ function PrecosPage() {
                     ))}
                   </ul>
 
-                  <button
-                    disabled={!plan.available}
-                    className={`mt-7 w-full inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition-all duration-300 ${
-                      plan.available
-                        ? plan.highlight
+                  {plan.available ? (
+                    <a
+                      href="https://discord.gg/2NvTBz4"
+                      target="_blank"
+                      rel="noreferrer"
+                      className={`mt-7 w-full inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition-all duration-300 ${
+                        plan.highlight
                           ? "bg-gradient-to-r from-primary to-accent text-foreground shadow-[0_0_30px_oklch(0.72_0.22_295_/_0.5)] hover:scale-[1.02]"
                           : "bg-foreground/10 text-foreground hover:bg-primary/20 border border-primary/30"
-                        : "bg-foreground/5 text-foreground/60 cursor-not-allowed border border-border"
-                    }`}
-                  >
-                    {plan.cta}
-                    {plan.available && <ArrowRight className="h-4 w-4" />}
-                  </button>
+                      }`}
+                    >
+                      <MessageCircle className="h-4 w-4" />
+                      Comprar no Discord
+                      <ArrowRight className="h-4 w-4" />
+                    </a>
+                  ) : (
+                    <button
+                      disabled
+                      className="mt-7 w-full inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold bg-foreground/5 text-foreground/60 cursor-not-allowed border border-border"
+                    >
+                      {plan.cta}
+                    </button>
+                  )}
+                  <p className="mt-3 text-[11px] text-foreground/70 text-readable text-center">
+                    Pagamento e ativação feitos pelo Discord oficial.
+                  </p>
                 </div>
               );
             })}
           </div>
           )}
+
+          {/* Compra via Discord — banner */}
+          <div className="mt-12 max-w-4xl mx-auto glass rounded-2xl p-5 md:p-6 flex flex-col md:flex-row items-center gap-4 border-primary/25 animate-fade-up">
+            <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-accent shadow-[0_0_24px_oklch(0.72_0.22_295_/_0.5)] shrink-0">
+              <MessageCircle className="h-6 w-6 text-foreground" />
+            </div>
+            <div className="flex-1 text-center md:text-left">
+              <div className="font-display text-base font-semibold text-aura-soft">Como funciona a compra</div>
+              <p className="text-xs md:text-sm text-foreground/85 text-readable mt-1 leading-relaxed">
+                Ao clicar em <strong>Comprar no Discord</strong>, você será redirecionado para nosso servidor oficial. Lá nossa equipe finaliza o pagamento, libera o acesso e entrega a key da sua plataforma com segurança.
+              </p>
+            </div>
+            <a
+              href="https://discord.gg/2NvTBz4"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-primary to-accent px-5 py-2.5 text-sm font-semibold text-foreground shadow-[0_0_24px_oklch(0.72_0.22_295_/_0.45)] hover:scale-105 transition-all whitespace-nowrap"
+            >
+              Ir para o Discord
+              <ArrowRight className="h-4 w-4" />
+            </a>
+          </div>
 
           {/* Trust strip — destaques para os outros usuários */}
           <div className="mt-16 max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-4">
