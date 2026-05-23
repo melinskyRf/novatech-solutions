@@ -117,7 +117,7 @@ function PrecosPage() {
 
           {/* Platform tabs */}
           <div className="mt-10 inline-flex glass rounded-full p-1.5 border border-primary/20 shadow-[0_0_30px_oklch(0.72_0.22_295_/_0.25)]">
-            {platforms.map((p) => {
+            {PLATFORMS.map((p) => {
               const Icon = p.icon;
               const isActive = p.key === active;
               return (
