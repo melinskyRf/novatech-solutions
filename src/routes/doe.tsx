@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Heart, Coffee, Sparkles, Copy, Check, Star, Crown, Zap } from "lucide-react";
 import { useState } from "react";
 import { SiteHeader } from "@/components/SiteHeader";
+import { useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/doe")({
   head: () => ({
@@ -19,14 +20,14 @@ const tiers = [
   {
     icon: Coffee,
     title: "Café Estelar",
-    amount: "R$ 5",
+    amountBRL: 5,
     description: "Um pequeno gesto que mantém os servidores acordados durante a madrugada.",
     perks: ["Agradecimento no Discord", "Cargo apoiador"],
   },
   {
     icon: Sparkles,
     title: "Poeira de Estrelas",
-    amount: "R$ 25",
+    amountBRL: 25,
     description: "Apoia melhorias contínuas, novos recursos e otimizações de segurança.",
     perks: ["Tudo do anterior", "Acesso antecipado a betas", "Cargo apoiador VIP"],
     featured: true,
@@ -34,7 +35,7 @@ const tiers = [
   {
     icon: Crown,
     title: "Lua Cheia",
-    amount: "R$ 100+",
+    amountBRL: 100,
     description: "Acelera o roadmap. Seu nome poderá aparecer nos créditos do projeto.",
     perks: ["Tudo do anterior", "Nome nos créditos", "Voz no roadmap"],
   },
@@ -53,6 +54,7 @@ const supporters = [
 
 function DoePage() {
   const [copied, setCopied] = useState(false);
+  const { price } = useI18n();
   const pixKey = "noctilua@crystalsystems.dev";
 
   const copyPix = async () => {
@@ -114,7 +116,7 @@ function DoePage() {
 
           {/* Tiers */}
           <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-6">
-            {tiers.map(({ icon: Icon, title, amount, description, perks, featured }, i) => (
+            {tiers.map(({ icon: Icon, title, amountBRL, description, perks, featured }, i) => (
               <div
                 key={title}
                 className={`relative border-aura rounded-3xl p-8 animate-fade-up transition-all duration-500 hover:-translate-y-2 ${
@@ -133,7 +135,7 @@ function DoePage() {
                   <Icon className="h-6 w-6 text-primary" />
                 </div>
                 <h3 className="font-display text-2xl text-foreground text-aura-soft">{title}</h3>
-                <p className="mt-1 font-display text-3xl text-gradient">{amount}</p>
+                <p className="mt-1 font-display text-3xl text-gradient">{price(amountBRL)}{amountBRL >= 100 ? "+" : ""}</p>
                 <p className="mt-4 text-sm text-foreground/85 text-readable">{description}</p>
 
                 <ul className="mt-5 space-y-2 border-t border-border/40 pt-5">
@@ -145,15 +147,18 @@ function DoePage() {
                   ))}
                 </ul>
 
-                <button
-                  className={`mt-6 w-full rounded-full px-5 py-2.5 text-sm font-semibold transition-all hover:scale-[1.02] ${
+                <a
+                  href="https://discord.gg/2NvTBz4"
+                  target="_blank"
+                  rel="noreferrer"
+                  className={`mt-6 w-full inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-all hover:scale-[1.02] ${
                     featured
                       ? "bg-gradient-to-r from-primary to-accent text-primary-foreground shadow-[0_0_30px_oklch(0.72_0.22_295_/_0.5)]"
                       : "glass border border-primary/30 text-foreground hover:border-primary/60"
                   }`}
                 >
                   Apoiar
-                </button>
+                </a>
               </div>
             ))}
           </div>
