@@ -4,6 +4,7 @@ import { StarDust } from "@/components/StarDust";
 import { StarCursor } from "@/components/StarCursor";
 import { RouteTransition } from "@/components/RouteTransition";
 import { RoutePrefetcher } from "@/components/RoutePrefetcher";
+import { I18nProvider } from "@/lib/i18n";
 import cosmosBg from "@/assets/cosmos-bg.jpg";
 import cosmosVideoAsset from "@/assets/cosmos-generated.mp4.asset.json";
 const cosmosVideo = cosmosVideoAsset.url;
@@ -72,7 +73,7 @@ function RootShell({ children }: { children: React.ReactNode }) {
 
 function RootComponent() {
   return (
-    <>
+    <I18nProvider>
       {/* Persistent cosmic background — doesn't remount between routes */}
       <AdaptiveVideoBackground src={cosmosVideo} poster={cosmosBg} />
       <StarDust count={70} />
@@ -80,6 +81,6 @@ function RootComponent() {
       <RouteTransition />
       <RoutePrefetcher />
       <Outlet />
-    </>
+    </I18nProvider>
   );
 }
