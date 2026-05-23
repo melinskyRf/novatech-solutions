@@ -3,6 +3,7 @@ import { Shield, Zap, Code2, Layers, ArrowRight, ExternalLink, CheckCircle2, Spa
 import moonLogo from "@/assets/moon-logo.png";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Link } from "@tanstack/react-router";
+import { useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -16,6 +17,7 @@ const features = [
 ];
 
 function Index() {
+  const { t } = useI18n();
   return (
     <div className="relative min-h-screen overflow-hidden route-transition">
       {/* Content */}
@@ -44,7 +46,7 @@ function Index() {
             className="mt-4 text-lg text-foreground/95 text-readable max-w-xl mx-auto animate-fade-up"
             style={{ animationDelay: "0.4s" }}
           >
-            O executor mais elegante para Roblox. Segurança, performance e personalização em um só lugar.
+            {t("home.tagline")}
           </p>
 
           <div
@@ -55,7 +57,7 @@ function Index() {
               disabled
               className="group relative inline-flex items-center gap-3 rounded-full bg-foreground/95 px-10 py-4 text-background font-semibold text-base shadow-card cursor-not-allowed overflow-hidden hover:scale-105 transition-transform duration-300"
             >
-              INDISPONÍVEL
+              {t("home.unavailable")}
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </button>
 
@@ -70,7 +72,9 @@ function Index() {
                 Discord
               </a>
               <a
-                href="#"
+                href="https://www.virustotal.com/"
+                target="_blank"
+                rel="noreferrer"
                 className="glass inline-flex items-center gap-2 rounded-full px-5 py-2 text-sm hover:bg-primary/20 transition"
               >
                 <Shield className="h-4 w-4" />
@@ -118,7 +122,7 @@ function Index() {
               className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-primary to-accent px-6 py-2.5 text-sm font-semibold text-foreground shadow-[0_0_30px_oklch(0.72_0.22_295_/_0.5)] hover:scale-105 transition-all"
             >
               <Tag className="h-4 w-4" />
-              Ver preços
+              {t("home.viewPrices")}
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
@@ -135,13 +139,13 @@ function Index() {
               <div className="relative">
                 <div className="inline-flex items-center gap-2 glass rounded-full px-3 py-1 text-[10px] uppercase tracking-[0.25em] text-primary mb-4">
                   <Rocket className="h-3 w-3" />
-                  Em breve
+                  {t("common.comingSoon")}
                 </div>
                 <h3 className="font-display text-2xl md:text-3xl text-glow text-aura-soft mb-3">
-                  Seja o primeiro a testar
+                  {t("home.earlyAccess")}
                 </h3>
                 <p className="text-sm md:text-base text-foreground/90 text-readable max-w-lg mx-auto mb-6">
-                  Entre na nossa comunidade e receba acesso antecipado, novidades e atualizações exclusivas do Noctilua.
+                  {t("home.earlyDesc")}
                 </p>
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
                   <a
@@ -151,16 +155,16 @@ function Index() {
                     className="group relative inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-primary to-accent px-7 py-3 text-foreground font-semibold text-sm shadow-[0_0_30px_oklch(0.72_0.22_295_/_0.5)] hover:shadow-[0_0_45px_oklch(0.72_0.22_295_/_0.8)] hover:scale-105 transition-all duration-300"
                   >
                     <Bell className="h-4 w-4" />
-                    Quero ser avisado
+                    {t("home.notifyMe")}
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </a>
-                  <a
-                    href="#"
+                  <Link
+                    to="/precos"
                     className="glass inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm hover:bg-primary/15 hover:border-primary/40 transition"
                   >
-                    Ver detalhes completos
+                    {t("home.fullDetails")}
                     <ExternalLink className="h-3.5 w-3.5" />
-                  </a>
+                  </Link>
                 </div>
               </div>
             </div>

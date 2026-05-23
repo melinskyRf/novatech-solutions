@@ -1,18 +1,41 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Home, Info, LifeBuoy, HelpCircle, Heart, Tag } from "lucide-react";
+import { Home, Info, LifeBuoy, HelpCircle, Heart, Tag, Globe, Coins, Check } from "lucide-react";
 import { memo, useEffect, useLayoutEffect, useRef, useState } from "react";
 import moonLogo from "@/assets/moon-logo.png";
+import { useI18n, type Currency, type Lang } from "@/lib/i18n";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
-const navItems = [
-  { to: "/", label: "Início", icon: Home },
-  { to: "/about", label: "About", icon: Info },
-  { to: "/help", label: "Help", icon: LifeBuoy },
-  { to: "/duvidas", label: "Dúvidas", icon: HelpCircle },
-  { to: "/precos", label: "Preços", icon: Tag },
-  { to: "/doe", label: "Doe", icon: Heart },
-] as const;
+const LANG_OPTIONS: { value: Lang; label: string; flag: string }[] = [
+  { value: "pt", label: "Português (BR)", flag: "🇧🇷" },
+  { value: "en", label: "English (US)", flag: "🇺🇸" },
+  { value: "es", label: "Español", flag: "🇪🇸" },
+];
+
+const CURRENCY_OPTIONS: { value: Currency; label: string; symbol: string }[] = [
+  { value: "BRL", label: "Real (BRL)", symbol: "R$" },
+  { value: "USD", label: "Dólar (USD)", symbol: "$" },
+  { value: "EUR", label: "Euro (EUR)", symbol: "€" },
+];
 
 export const SiteHeader = memo(function SiteHeader() {
+  const { t, lang, currency, setLang, setCurrency } = useI18n();
+
+  const navItems = [
+    { to: "/", label: t("nav.home"), icon: Home },
+    { to: "/about", label: t("nav.about"), icon: Info },
+    { to: "/help", label: t("nav.help"), icon: LifeBuoy },
+    { to: "/duvidas", label: t("nav.faq"), icon: HelpCircle },
+    { to: "/precos", label: t("nav.prices"), icon: Tag },
+    { to: "/doe", label: t("nav.donate"), icon: Heart },
+  ] as const;
+
   // Subscribe only to pathname so the header doesn't re-render on every
   // router state tick (loaders, search params, etc).
   const pathname = useRouterState({ select: (s) => s.location.pathname });
@@ -32,7 +55,7 @@ export const SiteHeader = memo(function SiteHeader() {
     const navRect = navEl.getBoundingClientRect();
     const itemRect = activeEl.getBoundingClientRect();
     setIndicator({ left: itemRect.left - navRect.left, width: itemRect.width });
-  }, [pathname]);
+  }, [pathname, lang]);
 
   useEffect(() => {
     const onResize = () => {
@@ -94,7 +117,61 @@ export const SiteHeader = memo(function SiteHeader() {
           );
         })}
       </nav>
-      <div className="hidden md:block w-[180px] shrink-0" aria-hidden />
+      <div className="hidden md:flex items-center gap-2 shrink-0">
+        <DropdownMenu>
+          <DropdownMenuTrigger
+            aria-label={t("lang.label")}
+            className="glass inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold text-foreground/90 hover:text-foreground hover:border-primary/40 transition"
+          >
+            <Globe className="h-3.5 w-3.5" />
+            {lang.toUpperCase()}
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end" className="glass border-primary/30 min-w-[180px]">
+            <DropdownMenuLabel>{t("lang.label")}</DropdownMenuLabel>
+            <DropdownMenuSeparator />
+            {LANG_OPTIONS.map((opt) => (
+              <DropdownMenuItem
+                key={opt.value}
+                onSelect={() => setLang(opt.value)}
+                className="cursor-pointer flex items-center justify-between gap-2"
+              >
+                <span className="flex items-center gap-2">
+                  <span aria-hidden>{opt.flag}</span>
+                  {opt.label}
+                </span>
+                {lang === opt.value && <Check className="h-3.5 w-3.5 text-primary" />}
+              </DropdownMenuItem>
+            ))}
+          </DropdownMenuContent>
+        </DropdownMenu>
+
+        <DropdownMenu>
+          <DropdownMenuTrigger
+            aria-label={t("currency.label")}
+            className="glass inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold text-foreground/90 hover:text-foreground hover:border-primary/40 transition"
+          >
+            <Coins className="h-3.5 w-3.5" />
+            {currency}
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end" className="glass border-primary/30 min-w-[180px]">
+            <DropdownMenuLabel>{t("currency.label")}</DropdownMenuLabel>
+            <DropdownMenuSeparator />
+            {CURRENCY_OPTIONS.map((opt) => (
+              <DropdownMenuItem
+                key={opt.value}
+                onSelect={() => setCurrency(opt.value)}
+                className="cursor-pointer flex items-center justify-between gap-2"
+              >
+                <span className="flex items-center gap-2">
+                  <span aria-hidden className="font-mono">{opt.symbol}</span>
+                  {opt.label}
+                </span>
+                {currency === opt.value && <Check className="h-3.5 w-3.5 text-primary" />}
+              </DropdownMenuItem>
+            ))}
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </div>
     </header>
   );
 });
