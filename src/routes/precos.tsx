@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Monitor, Terminal, Smartphone, Check, Sparkles, Crown, Zap, ArrowRight, CheckCircle2, Clock, Rocket, Bell, Shield, Star, MessageCircle } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
+import { useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/precos")({
   head: () => ({
@@ -18,9 +19,9 @@ export const Route = createFileRoute("/precos")({
 type PlatformKey = "external" | "executor" | "mobile";
 
 type Plan = {
-  name: string;
-  price: string;
-  period: string;
+  nameKey: string;
+  priceBRL: number;
+  periodKey: string;
   highlight?: boolean;
   icon: typeof Zap;
   perks: string[];
@@ -29,7 +30,7 @@ type Plan = {
   version?: string;
 };
 
-const platforms: {
+const PLATFORMS: {
   key: PlatformKey;
   label: string;
   icon: typeof Monitor;
@@ -45,18 +46,18 @@ const platforms: {
     status: { available: true, version: "2.0", note: "Disponível agora" },
     plans: [
       {
-        name: "Básico",
-        price: "R$ 19,90",
-        period: "/mês",
+        nameKey: "prices.basic",
+        priceBRL: 19.9,
+        periodKey: "common.month",
         icon: Zap,
         perks: ["1 dispositivo", "Atualizações automáticas", "Suporte na comunidade"],
         cta: "Assinar Básico",
         available: true,
       },
       {
-        name: "Pro",
-        price: "R$ 39,90",
-        period: "/mês",
+        nameKey: "prices.pro",
+        priceBRL: 39.9,
+        periodKey: "common.month",
         highlight: true,
         icon: Sparkles,
         perks: ["2 dispositivos", "Recursos avançados", "Suporte prioritário", "Acesso antecipado"],
@@ -64,9 +65,9 @@ const platforms: {
         available: true,
       },
       {
-        name: "Lifetime",
-        price: "R$ 299",
-        period: "única",
+        nameKey: "prices.lifetime",
+        priceBRL: 299,
+        periodKey: "common.once",
         icon: Crown,
         perks: ["Acesso vitalício", "Todas as atualizações", "Cargo VIP no Discord", "Suporte premium"],
         cta: "Comprar Lifetime",
@@ -94,7 +95,8 @@ const platforms: {
 
 function PrecosPage() {
   const [active, setActive] = useState<PlatformKey>("external");
-  const current = platforms.find((p) => p.key === active)!;
+  const current = PLATFORMS.find((p) => p.key === active)!;
+  const { t, price } = useI18n();
 
   return (
     <div className="relative min-h-screen overflow-hidden route-transition">
@@ -107,10 +109,10 @@ function PrecosPage() {
             Preços
           </div>
           <h1 className="mt-4 font-display text-5xl md:text-7xl font-semibold text-glow text-aura-strong tracking-wider">
-            Planos & Preços
+            {t("prices.title")}
           </h1>
           <p className="mt-6 text-lg text-foreground/90 text-readable max-w-2xl mx-auto">
-            Três plataformas, três níveis de poder. Toda compra é finalizada com segurança diretamente pelo nosso Discord oficial.
+            {t("prices.subtitle")}
           </p>
 
           {/* Platform tabs */}
@@ -168,13 +170,13 @@ function PrecosPage() {
                   </div>
                   <div className="inline-flex items-center gap-2 glass rounded-full px-3 py-1 text-[10px] uppercase tracking-[0.25em] text-primary mb-4">
                     <Clock className="h-3 w-3" />
-                    Em breve
+                    {t("common.comingSoon")}
                   </div>
                   <h3 className="font-display text-2xl md:text-3xl text-glow text-aura-soft mb-3">
-                    Os planos chegarão em breve
+                    {t("prices.willNotify")}
                   </h3>
                   <p className="text-sm md:text-base text-foreground/90 text-readable max-w-md mx-auto mb-6">
-                    Estamos finalizando os últimos detalhes. Entre no Discord para ser o primeiro a saber quando lançarmos.
+                    {t("prices.willNotifyDesc")}
                   </p>
                   <a
                     href="https://discord.gg/2NvTBz4"
@@ -183,7 +185,7 @@ function PrecosPage() {
                     className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-primary to-accent px-7 py-3 text-foreground font-semibold text-sm shadow-[0_0_30px_oklch(0.72_0.22_295_/_0.5)] hover:scale-105 transition-all"
                   >
                     <Bell className="h-4 w-4" />
-                    Quero ser avisado
+                    {t("home.notifyMe")}
                     <ArrowRight className="h-4 w-4" />
                   </a>
                 </div>
@@ -195,7 +197,7 @@ function PrecosPage() {
               const Icon = plan.icon;
               return (
                 <div
-                  key={plan.name}
+                  key={plan.nameKey}
                   className={`glass relative rounded-3xl p-7 transition-all duration-500 hover:-translate-y-2 animate-fade-up ${
                     plan.highlight
                       ? "border-primary/50 shadow-[0_0_40px_oklch(0.72_0.22_295_/_0.35)] bg-primary/5"
@@ -206,7 +208,7 @@ function PrecosPage() {
                   {plan.highlight && (
                     <div className="absolute -top-3 left-1/2 -translate-x-1/2">
                       <span className="rounded-full bg-gradient-to-r from-primary to-accent px-3 py-1 text-[10px] uppercase tracking-[0.2em] font-semibold text-foreground shadow-[0_0_20px_oklch(0.72_0.22_295_/_0.6)]">
-                        Mais popular
+                        {t("prices.mostPopular")}
                       </span>
                     </div>
                   )}
@@ -215,10 +217,10 @@ function PrecosPage() {
                     <Icon className="h-6 w-6 text-foreground" />
                   </div>
 
-                  <h3 className="font-display text-2xl font-semibold text-aura-soft">{plan.name}</h3>
+                  <h3 className="font-display text-2xl font-semibold text-aura-soft">{t(plan.nameKey)}</h3>
                   <div className="mt-3 flex items-baseline gap-1">
-                    <span className="font-display text-4xl text-glow text-aura-strong">{plan.price}</span>
-                    <span className="text-sm text-foreground/85 text-readable">{plan.period}</span>
+                    <span className="font-display text-4xl text-glow text-aura-strong">{price(plan.priceBRL)}</span>
+                    <span className="text-sm text-foreground/85 text-readable">{t(plan.periodKey)}</span>
                   </div>
 
                   <ul className="mt-6 space-y-3">
@@ -242,7 +244,7 @@ function PrecosPage() {
                       }`}
                     >
                       <MessageCircle className="h-4 w-4" />
-                      Comprar no Discord
+                      {t("common.buyOnDiscord")}
                       <ArrowRight className="h-4 w-4" />
                     </a>
                   ) : (
@@ -268,10 +270,8 @@ function PrecosPage() {
               <MessageCircle className="h-6 w-6 text-foreground" />
             </div>
             <div className="flex-1 text-center md:text-left">
-              <div className="font-display text-base font-semibold text-aura-soft">Como funciona a compra</div>
-              <p className="text-xs md:text-sm text-foreground/85 text-readable mt-1 leading-relaxed">
-                Ao clicar em <strong>Comprar no Discord</strong>, você será redirecionado para nosso servidor oficial. Lá nossa equipe finaliza o pagamento, libera o acesso e entrega a key da sua plataforma com segurança.
-              </p>
+              <div className="font-display text-base font-semibold text-aura-soft">{t("prices.howItWorks")}</div>
+              <p className="text-xs md:text-sm text-foreground/85 text-readable mt-1 leading-relaxed">{t("prices.howDesc")}</p>
             </div>
             <a
               href="https://discord.gg/2NvTBz4"
@@ -279,7 +279,7 @@ function PrecosPage() {
               rel="noreferrer"
               className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-primary to-accent px-5 py-2.5 text-sm font-semibold text-foreground shadow-[0_0_24px_oklch(0.72_0.22_295_/_0.45)] hover:scale-105 transition-all whitespace-nowrap"
             >
-              Ir para o Discord
+              {t("common.goToDiscord")}
               <ArrowRight className="h-4 w-4" />
             </a>
           </div>
