@@ -16,37 +16,6 @@ export const Route = createFileRoute("/doe")({
   component: DoePage,
 });
 
-const tiers = [
-  {
-    icon: Coffee,
-    title: "Café Estelar",
-    amountBRL: 5,
-    description: "Um pequeno gesto que mantém os servidores acordados durante a madrugada.",
-    perks: ["Agradecimento no Discord", "Cargo apoiador"],
-  },
-  {
-    icon: Sparkles,
-    title: "Poeira de Estrelas",
-    amountBRL: 25,
-    description: "Apoia melhorias contínuas, novos recursos e otimizações de segurança.",
-    perks: ["Tudo do anterior", "Acesso antecipado a betas", "Cargo apoiador VIP"],
-    featured: true,
-  },
-  {
-    icon: Crown,
-    title: "Lua Cheia",
-    amountBRL: 100,
-    description: "Acelera o roadmap. Seu nome poderá aparecer nos créditos do projeto.",
-    perks: ["Tudo do anterior", "Nome nos créditos", "Voz no roadmap"],
-  },
-];
-
-const stats = [
-  { icon: Heart, label: "Apoiadores", value: "127" },
-  { icon: Star, label: "Meta mensal", value: "62%" },
-  { icon: Zap, label: "Doações totais", value: "R$ 3.4k" },
-];
-
 const supporters = [
   "Lucas M.", "Aurora", "Pedro G.", "Mei", "João V.", "Stella", "Rafa", "Nova",
   "Bruno", "Yara", "Caio", "Luna", "Igor", "Vega",
@@ -54,8 +23,38 @@ const supporters = [
 
 function DoePage() {
   const [copied, setCopied] = useState(false);
-  const { price } = useI18n();
+  const { t, price } = useI18n();
   const pixKey = "noctilua@crystalsystems.dev";
+
+  const tiers = [
+    {
+      icon: Coffee,
+      title: t("doe.tiers.coffee.title"),
+      amountBRL: 5,
+      description: t("doe.tiers.coffee.desc"),
+      perks: [t("doe.perk.thanks"), t("doe.perk.role")],
+    },
+    {
+      icon: Sparkles,
+      title: t("doe.tiers.dust.title"),
+      amountBRL: 25,
+      description: t("doe.tiers.dust.desc"),
+      perks: [t("doe.perk.prev"), t("doe.perk.beta"), t("doe.perk.roleVip")],
+      featured: true,
+    },
+    {
+      icon: Crown,
+      title: t("doe.tiers.moon.title"),
+      amountBRL: 100,
+      description: t("doe.tiers.moon.desc"),
+      perks: [t("doe.perk.prev"), t("doe.perk.credits"), t("doe.perk.roadmap")],
+    },
+  ];
+  const stats = [
+    { icon: Heart, label: t("doe.stats.supporters"), value: "127" },
+    { icon: Star, label: t("doe.stats.goal"), value: "62%" },
+    { icon: Zap, label: t("doe.stats.total"), value: price(3400) },
+  ];
 
   const copyPix = async () => {
     try {
@@ -75,14 +74,13 @@ function DoePage() {
           {/* Hero */}
           <div className="text-center animate-fade-up">
             <span className="glass inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs uppercase tracking-widest text-primary">
-              <Heart className="h-3.5 w-3.5 fill-primary" /> Apoie o projeto
+              <Heart className="h-3.5 w-3.5 fill-primary" /> {t("doe.badge")}
             </span>
             <h1 className="mt-6 font-display text-5xl md:text-7xl font-semibold text-glow text-aura-strong tracking-wider">
-              Doe
+              {t("doe.title")}
             </h1>
             <p className="mt-6 text-lg text-foreground/90 max-w-2xl mx-auto text-readable">
-              O Noctilua é construído por uma equipe pequena e movido pela paixão da comunidade.
-              Sua doação ajuda a manter o desenvolvimento ativo, seguro e gratuito.
+              {t("doe.subtitle")}
             </p>
           </div>
 
@@ -95,7 +93,7 @@ function DoePage() {
               >
                 <Icon className="h-5 w-5 text-primary mx-auto mb-2" />
                 <div className="font-display text-2xl md:text-3xl text-gradient">{value}</div>
-                <div className="mt-1 text-[10px] md:text-xs uppercase tracking-[0.2em] text-foreground/70">{label}</div>
+                <div className="mt-1 text-[10px] md:text-xs uppercase tracking-[0.2em] text-foreground/85 text-readable">{label}</div>
               </div>
             ))}
           </div>
@@ -103,8 +101,8 @@ function DoePage() {
           {/* Monthly goal */}
           <div className="mt-10 max-w-2xl mx-auto animate-fade-up" style={{ animationDelay: "0.25s" }}>
             <div className="flex items-center justify-between text-xs text-foreground/80 mb-2">
-              <span className="uppercase tracking-[0.2em]">Meta mensal · R$ 500</span>
-              <span className="text-primary font-semibold">R$ 310 / R$ 500</span>
+              <span className="uppercase tracking-[0.2em]">{t("doe.goal.label")} · {price(500)}</span>
+              <span className="text-primary font-semibold">{price(310)} / {price(500)}</span>
             </div>
             <div className="h-2.5 rounded-full bg-foreground/10 overflow-hidden border border-border/40">
               <div
@@ -128,7 +126,7 @@ function DoePage() {
               >
                 {featured && (
                   <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-gradient-to-r from-primary to-accent px-3 py-1 text-[10px] font-semibold uppercase tracking-widest text-primary-foreground shadow-[0_0_20px_oklch(0.72_0.22_295_/_0.6)]">
-                    ⭐ Mais escolhido
+                    ⭐ {t("doe.featured")}
                   </span>
                 )}
                 <div className="flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-primary/30 to-accent/20 shadow-[0_0_24px_oklch(0.72_0.22_295_/_0.4)] mb-5">
@@ -157,7 +155,7 @@ function DoePage() {
                       : "glass border border-primary/30 text-foreground hover:border-primary/60"
                   }`}
                 >
-                  Apoiar
+                  {t("doe.support")}
                 </a>
               </div>
             ))}
@@ -166,13 +164,13 @@ function DoePage() {
           {/* Pix card */}
           <div className="mt-16 border-aura rounded-3xl p-8 md:p-10 animate-fade-up text-center shadow-[0_10px_60px_oklch(0.72_0.22_295_/_0.18)]">
             <div className="inline-flex items-center gap-2 glass rounded-full px-3 py-1 text-[10px] uppercase tracking-[0.25em] text-primary mb-4">
-              <Zap className="h-3 w-3" /> Forma rápida
+              <Zap className="h-3 w-3" /> {t("doe.pix.fast")}
             </div>
             <h2 className="font-display text-2xl md:text-3xl text-foreground text-aura-soft">
-              Doe via Pix
+              {t("doe.pix.title")}
             </h2>
             <p className="mt-3 text-foreground/85 text-readable max-w-md mx-auto">
-              Copie a chave abaixo e contribua com qualquer valor — todo apoio faz diferença.
+              {t("doe.pix.desc")}
             </p>
             <button
               onClick={copyPix}
@@ -186,7 +184,7 @@ function DoePage() {
               )}
             </button>
             {copied && (
-              <p className="mt-3 text-xs text-primary text-aura-soft animate-fade-in">✨ Chave copiada!</p>
+              <p className="mt-3 text-xs text-primary text-aura-soft animate-fade-in">{t("doe.pix.copied")}</p>
             )}
           </div>
 
@@ -194,10 +192,10 @@ function DoePage() {
           <div className="mt-16 animate-fade-up" style={{ animationDelay: "0.4s" }}>
             <div className="text-center mb-6">
               <h3 className="font-display text-xl text-foreground/90 text-aura-soft">
-                Hall dos Apoiadores
+                {t("doe.hall.title")}
               </h3>
-              <p className="mt-2 text-sm text-foreground/70">
-                Obrigado a todos que tornam o Noctilua possível ✨
+              <p className="mt-2 text-sm text-foreground/80 text-readable">
+                {t("doe.hall.subtitle")}
               </p>
             </div>
             <div className="flex flex-wrap justify-center gap-2">
@@ -215,7 +213,7 @@ function DoePage() {
 
           <div className="mt-16 text-center animate-fade-up">
             <p className="text-foreground/85 text-readable italic">
-              "Obrigado por fazer parte dessa jornada cósmica." ✨
+              {t("doe.outro")}
             </p>
           </div>
         </main>
