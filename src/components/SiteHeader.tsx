@@ -121,7 +121,7 @@ export const SiteHeader = memo(function SiteHeader() {
         <DropdownMenu>
           <DropdownMenuTrigger
             aria-label={t("lang.label")}
-            className="glass inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold text-foreground/90 hover:text-foreground hover:border-primary/40 transition"
+            className="glass inline-flex items-center gap-1.5 rounded-full border border-primary/25 px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-primary/15 hover:border-primary/50 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
           >
             <Globe className="h-3.5 w-3.5" />
             {lang.toUpperCase()}
@@ -148,7 +148,7 @@ export const SiteHeader = memo(function SiteHeader() {
         <DropdownMenu>
           <DropdownMenuTrigger
             aria-label={t("currency.label")}
-            className="glass inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold text-foreground/90 hover:text-foreground hover:border-primary/40 transition"
+            className="glass inline-flex items-center gap-1.5 rounded-full border border-primary/25 px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-primary/15 hover:border-primary/50 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
           >
             <Coins className="h-3.5 w-3.5" />
             {currency}

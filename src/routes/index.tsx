@@ -9,15 +9,14 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const features = [
-  { icon: Shield, title: "Segurança", desc: "Proteção avançada e código verificado para sua tranquilidade." },
-  { icon: Zap, title: "Otimização", desc: "Performance refinada para execução fluida e estável." },
-  { icon: Code2, title: "Implementação", desc: "Scripts personalizados e APIs robustas." },
-  { icon: Layers, title: "Flexibilidade", desc: "Ajustável às suas necessidades e fluxo de trabalho." },
-];
-
 function Index() {
   const { t } = useI18n();
+  const features = [
+    { icon: Shield, title: t("features.security.title"), desc: t("features.security.desc") },
+    { icon: Zap, title: t("features.optimization.title"), desc: t("features.optimization.desc") },
+    { icon: Code2, title: t("features.implementation.title"), desc: t("features.implementation.desc") },
+    { icon: Layers, title: t("features.flexibility.title"), desc: t("features.flexibility.desc") },
+  ];
   return (
     <div className="relative min-h-screen overflow-hidden route-transition">
       {/* Content */}
@@ -89,8 +88,8 @@ function Index() {
           <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-4">
             {[
               { icon: Monitor, label: "External", version: "v2.0", available: true },
-              { icon: Terminal, label: "Executor", version: "Em breve", available: false },
-              { icon: Smartphone, label: "iOS / Android", version: "Em breve", available: false },
+              { icon: Terminal, label: "Executor", version: t("common.comingSoon"), available: false },
+              { icon: Smartphone, label: "iOS / Android", version: t("common.comingSoon"), available: false },
             ].map((v) => {
               const Icon = v.icon;
               return (
@@ -108,7 +107,7 @@ function Index() {
                         v.available ? "text-emerald-300" : "text-foreground/70"
                       } text-readable`}
                     >
-                      {v.available ? `Atual · ${v.version}` : v.version}
+                      {v.available ? `${t("home.versions.current")} · ${v.version}` : v.version}
                     </div>
                   </div>
                   {v.available && <CheckCircle2 className="h-4 w-4 text-emerald-300" />}
@@ -193,13 +192,9 @@ function Index() {
         {/* About */}
         <section className="container mx-auto px-6 pb-24">
           <div className="glass rounded-3xl p-10 md:p-14 max-w-4xl mx-auto text-center">
-            <h2 className="font-display text-3xl md:text-4xl text-gradient text-aura-soft mb-6">Sobre o projeto</h2>
+            <h2 className="font-display text-3xl md:text-4xl text-gradient text-aura-soft mb-6">{t("home.about.title")}</h2>
             <p className="text-foreground/90 text-readable leading-relaxed">
-              Este projeto foi criado com o propósito de desenvolver um executor para Roblox — uma ferramenta
-              projetada para executar scripts personalizados no ambiente do jogo. O objetivo é oferecer aos
-              usuários uma experiência aprimorada, permitindo automações, melhorias e a criação de
-              funcionalidades personalizadas, sempre respeitando os termos de uso da plataforma e promovendo
-              uma utilização ética e responsável.
+              {t("home.about.body")}
             </p>
             <a
               href="https://discord.gg/2NvTBz4"
@@ -207,13 +202,13 @@ function Index() {
               rel="noreferrer"
               className="mt-6 inline-flex items-center gap-2 text-primary hover:text-accent transition"
             >
-              Saiba mais no Discord <ExternalLink className="h-4 w-4" />
+              {t("common.learnMore")} <ExternalLink className="h-4 w-4" />
             </a>
           </div>
         </section>
 
-        <footer className="border-t border-border/50 py-8 text-center text-sm text-foreground/80 text-readable">
-          © {new Date().getFullYear()} Crystal Systems · Noctilua
+        <footer className="border-t border-border/50 py-8 text-center text-sm text-foreground/85 text-readable">
+          © {new Date().getFullYear()} {t("footer.rights")}
         </footer>
       </div>
     </div>

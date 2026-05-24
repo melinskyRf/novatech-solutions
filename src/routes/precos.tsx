@@ -24,7 +24,7 @@ type Plan = {
   periodKey: string;
   highlight?: boolean;
   icon: typeof Zap;
-  perks: string[];
+  perks: string[]; // i18n keys
   cta: string;
   available: boolean;
   version?: string;
@@ -34,23 +34,23 @@ const PLATFORMS: {
   key: PlatformKey;
   label: string;
   icon: typeof Monitor;
-  tagline: string;
-  status: { available: boolean; version?: string; note: string };
+  taglineKey: string;
+  status: { available: boolean; version?: string; noteKey: string };
   plans: Plan[];
 }[] = [
   {
     key: "external",
     label: "External",
     icon: Monitor,
-    tagline: "Ferramentas externas leves, seguras e indetectáveis.",
-    status: { available: true, version: "2.0", note: "Disponível agora" },
+    taglineKey: "prices.tagline.external",
+    status: { available: true, version: "2.0", noteKey: "prices.status.availableNow" },
     plans: [
       {
         nameKey: "prices.basic",
         priceBRL: 19.9,
         periodKey: "common.month",
         icon: Zap,
-        perks: ["1 dispositivo", "Atualizações automáticas", "Suporte na comunidade"],
+        perks: ["prices.perk.1device", "prices.perk.autoUpdates", "prices.perk.communitySupport"],
         cta: "Assinar Básico",
         available: true,
       },
@@ -60,7 +60,7 @@ const PLATFORMS: {
         periodKey: "common.month",
         highlight: true,
         icon: Sparkles,
-        perks: ["2 dispositivos", "Recursos avançados", "Suporte prioritário", "Acesso antecipado"],
+        perks: ["prices.perk.2devices", "prices.perk.advanced", "prices.perk.priority", "prices.perk.earlyAccess"],
         cta: "Assinar Pro",
         available: true,
       },
@@ -69,7 +69,7 @@ const PLATFORMS: {
         priceBRL: 299,
         periodKey: "common.once",
         icon: Crown,
-        perks: ["Acesso vitalício", "Todas as atualizações", "Cargo VIP no Discord", "Suporte premium"],
+        perks: ["prices.perk.lifetime", "prices.perk.allUpdates", "prices.perk.vipRole", "prices.perk.premiumSupport"],
         cta: "Comprar Lifetime",
         available: true,
       },
@@ -79,16 +79,16 @@ const PLATFORMS: {
     key: "executor",
     label: "Executor",
     icon: Terminal,
-    tagline: "Executor completo para scripts e automações avançadas.",
-    status: { available: false, note: "Em desenvolvimento" },
+    taglineKey: "prices.tagline.executor",
+    status: { available: false, noteKey: "prices.status.inDev" },
     plans: [],
   },
   {
     key: "mobile",
     label: "iOS / Android",
     icon: Smartphone,
-    tagline: "Versão mobile otimizada para iOS e Android.",
-    status: { available: false, note: "Em desenvolvimento" },
+    taglineKey: "prices.tagline.mobile",
+    status: { available: false, noteKey: "prices.status.inDev" },
     plans: [],
   },
 ];
@@ -142,7 +142,7 @@ function PrecosPage() {
             {current.status.available ? (
               <span className="inline-flex items-center gap-2 rounded-full border border-emerald-300/40 bg-emerald-300/10 text-emerald-200 px-3 py-1">
                 <CheckCircle2 className="h-3.5 w-3.5" />
-                {current.status.note}
+                {t(current.status.noteKey)}
                 {current.status.version && (
                   <span className="ml-1 text-emerald-100/90">· v{current.status.version}</span>
                 )}
@@ -150,11 +150,11 @@ function PrecosPage() {
             ) : (
               <span className="inline-flex items-center gap-2 rounded-full border border-border bg-foreground/5 text-foreground/85 px-3 py-1">
                 <Clock className="h-3.5 w-3.5" />
-                {current.status.note}
+                {t(current.status.noteKey)}
               </span>
             )}
           </div>
-          <p className="mt-3 text-foreground/85 text-readable text-sm max-w-md mx-auto">{current.tagline}</p>
+          <p className="mt-3 text-foreground/85 text-readable text-sm max-w-md mx-auto">{t(current.taglineKey)}</p>
         </section>
 
         {/* Plans */}
@@ -227,7 +227,7 @@ function PrecosPage() {
                     {plan.perks.map((perk) => (
                       <li key={perk} className="flex items-start gap-2 text-sm text-foreground/90 text-readable">
                         <Check className="h-4 w-4 mt-0.5 text-primary shrink-0" />
-                        <span>{perk}</span>
+                        <span>{t(perk)}</span>
                       </li>
                     ))}
                   </ul>
@@ -256,7 +256,7 @@ function PrecosPage() {
                     </button>
                   )}
                   <p className="mt-3 text-[11px] text-foreground/70 text-readable text-center">
-                    Pagamento e ativação feitos pelo Discord oficial.
+                    {t("prices.priceNote")}
                   </p>
                 </div>
               );
@@ -287,9 +287,9 @@ function PrecosPage() {
           {/* Trust strip — destaques para os outros usuários */}
           <div className="mt-16 max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-4">
             {[
-              { icon: Shield, title: "100% Seguro", desc: "Código verificado e escaneado por VirusTotal." },
-              { icon: Star, title: "Comunidade ativa", desc: "Centenas de membros no Discord, suporte rápido." },
-              { icon: Sparkles, title: "Atualizações constantes", desc: "Novos recursos e correções toda semana." },
+              { icon: Shield, title: t("prices.trust.secure.title"), desc: t("prices.trust.secure.desc") },
+              { icon: Star, title: t("prices.trust.community.title"), desc: t("prices.trust.community.desc") },
+              { icon: Sparkles, title: t("prices.trust.updates.title"), desc: t("prices.trust.updates.desc") },
             ].map((item, i) => {
               const Icon = item.icon;
               return (
