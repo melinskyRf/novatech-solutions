@@ -32,7 +32,7 @@ function Index() {
               alt="Noctilua"
               width={176}
               height={176}
-              className="relative h-44 w-44 animate-float drop-shadow-[0_0_60px_oklch(0.72_0.22_295_/_0.95)]"
+              className="relative h-44 w-44 object-contain animate-float drop-shadow-[0_0_60px_oklch(0.72_0.22_295_/_0.95)]"
             />
           </div>
           <h1
