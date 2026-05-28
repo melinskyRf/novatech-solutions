@@ -1,7 +1,7 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Home, Info, LifeBuoy, HelpCircle, Heart, Tag, Globe, Coins, Check } from "lucide-react";
 import { memo, useEffect, useLayoutEffect, useRef, useState } from "react";
-import moonLogo from "@/assets/moon-logo.png";
+import headerLogo from "@/assets/header-logo.png";
 import { useI18n, type Currency, type Lang } from "@/lib/i18n";
 import {
   DropdownMenu,
@@ -74,7 +74,7 @@ export const SiteHeader = memo(function SiteHeader() {
     <header className="container relative mx-auto flex items-center justify-between gap-4 px-6 py-6">
       <Link to="/" className="flex items-center gap-3 shrink-0 group">
         <img
-          src={moonLogo}
+          src={headerLogo}
           alt="Crystal Systems"
           className="h-11 w-11 object-contain drop-shadow-[0_0_18px_oklch(0.72_0.22_295_/_0.9)] transition-transform group-hover:scale-110"
         />
