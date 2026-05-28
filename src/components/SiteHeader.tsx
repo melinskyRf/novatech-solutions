@@ -76,7 +76,7 @@ export const SiteHeader = memo(function SiteHeader() {
         <img
           src={moonLogo}
           alt="Crystal Systems"
-          className="h-11 w-11 drop-shadow-[0_0_18px_oklch(0.72_0.22_295_/_0.9)] transition-transform group-hover:scale-110"
+          className="h-11 w-11 object-contain drop-shadow-[0_0_18px_oklch(0.72_0.22_295_/_0.9)] transition-transform group-hover:scale-110"
         />
         <span className="font-display text-lg font-semibold tracking-wide text-glow text-aura-soft">
           Crystal Systems
