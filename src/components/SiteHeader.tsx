@@ -84,7 +84,7 @@ export const SiteHeader = memo(function SiteHeader() {
       </Link>
       <nav
         ref={navRef}
-        className="hidden md:flex relative items-center gap-1 glass rounded-full px-2 py-2 mx-auto absolute left-1/2 -translate-x-1/2 border border-primary/20 shadow-[0_0_30px_oklch(0.72_0.22_295_/_0.25)]"
+        className="hidden lg:flex relative items-center gap-1 glass rounded-full px-2 py-2 border border-primary/20 shadow-[0_0_30px_oklch(0.72_0.22_295_/_0.25)]"
       >
         {/* Sliding active indicator (CSS-only transition) */}
         {indicator && (
