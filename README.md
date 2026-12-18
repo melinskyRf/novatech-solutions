@@ -1,38 +1,29 @@
-# NovaTech Solutions — Site institucional
+# NovaTech Solutions
 
-Site institucional para empresa de tecnologia, construído com React, Vite, TypeScript e Tailwind CSS.
+Site de serviços de tecnologia em Portugal com apresentação comercial e blog.
 
-## Como correr
+## Como explorar
 
-```bash
-npm install
-npm run dev
+Navegue pelos serviços da página inicial, abra `/blog` e selecione um artigo em `/blog/:slug`. Confira o retorno à página inicial pelas âncoras.
+
+## Desenvolvimento local
+
+O projeto usa React, TypeScript e Vite. Use Node.js 22.13+ e npm. Na raiz do repositório, execute
+
+```sh
+npm ci --legacy-peer-deps
 ```
 
-Abra [http://localhost:5173](http://localhost:5173) no navegador.
+Inicie com `npm run dev` e abra o endereço indicado pelo terminal.
 
-## Build para produção
+## Onde alterar
 
-```bash
-npm run build
-npm run preview
-```
+- [Estrutura da aplicação](src/routes/__root.tsx)
+- [`src/pages/HomePage.tsx`](src/pages/HomePage.tsx)
+- [Dependências e comandos](package.json)
 
-A pasta `dist/` contém os ficheiros estáticos prontos para deploy (Vercel, Netlify, GitHub Pages, etc.).
+As rotas ativas estão em src/App.tsx. A pasta src/routes contém material anterior de outro protótipo. As páginas de blog usam o layout compartilhado em src/components/layout.
 
-## Personalizar conteúdo
+## Validação e publicação
 
-| Ficheiro | Conteúdo |
-|----------|----------|
-| `src/data/company.ts` | Nome, contactos, equipa, valores |
-| `src/data/services.ts` | Cartões de serviços |
-| `src/data/pricing.ts` | Planos e preços |
-| `src/data/blog.ts` | Artigos do blog |
-
-## Estrutura
-
-- `/` — Landing page (Início, Serviços, Sobre, Preços, Contacto)
-- `/blog` — Lista de artigos
-- `/blog/:slug` — Artigo individual
-
-O formulário de contacto simula o envio no cliente (sem backend). Para email real, integre Formspree, Resend ou API própria em `src/components/home/Contact.tsx`.
+Use `npm run lint` para verificar o código. Gere a versão de produção com `npm run build`. Publique o conteúdo de `dist/`. Configure o servidor para devolver `index.html` ao abrir uma rota do aplicativo diretamente.

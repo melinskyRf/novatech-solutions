@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { Section } from '@/components/ui/Section'
-import { Button } from '@/components/ui/Button'
+import { Button } from '@/components/ui/SiteButton'
 import { company } from '@/data/company'
 
 interface FormData {

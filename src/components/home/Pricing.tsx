@@ -1,5 +1,5 @@
 import { Section } from '@/components/ui/Section'
-import { Button } from '@/components/ui/Button'
+import { Button } from '@/components/ui/SiteButton'
 import { pricingPlans } from '@/data/pricing'
 
 export function Pricing() {

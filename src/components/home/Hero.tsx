@@ -1,5 +1,5 @@
 import { company } from '@/data/company'
-import { Button } from '@/components/ui/Button'
+import { Button } from '@/components/ui/SiteButton'
 
 export function Hero() {
   return (
